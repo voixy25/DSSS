@@ -848,11 +848,11 @@
       statusEl.className = 'form-status is-error';
       statusEl.textContent = 'Pošiljanje preko obrazca trenutno ni uspelo. Sporočilo lahko takoj pošljete neposredno na ';
 
-      var subject = encodeURIComponent('Povpraševanje z DSSS portfolia — ' + (typeVal || 'Projekt'));
+      var subject = encodeURIComponent('Sporočilo s portfolia — ' + (typeVal || 'Sodelovanje'));
       var body = encodeURIComponent(
         'Ime: ' + nameVal + '\n' +
         'E-pošta: ' + emailVal + '\n' +
-        'Tip projekta: ' + typeVal + '\n\n' +
+        'Področje sodelovanja: ' + typeVal + '\n\n' +
         msgVal
       );
 
@@ -887,7 +887,7 @@
       // Silently ignore spam bots filling the honeypot.
       if (honeyVal) {
         form.reset();
-        showSuccess('Hvala! Povpraševanje je zabeleženo.');
+        showSuccess('Hvala! Sporočilo je zabeleženo.');
         return;
       }
 
@@ -908,7 +908,7 @@
       }
 
       if (msgVal.length < 10) {
-        setFieldError(messageInput, errorEls.message, 'Prosimo, napišite kratek opis projekta (najmanj 10 znakov).');
+        setFieldError(messageInput, errorEls.message, 'Prosimo, napišite kratko sporočilo (najmanj 10 znakov).');
         firstInvalid = firstInvalid || messageInput;
       } else {
         setFieldError(messageInput, errorEls.message, '');
@@ -929,7 +929,7 @@
         email: emailVal,
         project_type: typeVal,
         message: msgVal,
-        _subject: 'Novo povpraševanje z DSSS portfolia — ' + typeVal,
+        _subject: 'Novo sporočilo s portfolia — ' + typeVal,
         _template: 'table'
       };
 
@@ -950,7 +950,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Pošiljam povpraševanje ...';
+        submitBtn.textContent = 'Pošiljam sporočilo ...';
       }
 
       fetch(FORMSUBMIT_ENDPOINT, {
@@ -971,7 +971,7 @@
           }
           form.reset();
           track('form_submit', { status: 'success', project_type: typeVal });
-          showSuccess('Hvala za povpraševanje! Sporočilo je poslano, odgovorim v 1–2 delovnih dneh.');
+          showSuccess('Hvala za sporočilo! Odgovorim v 1–2 delovnih dneh.');
         })
         .catch(function () {
           track('form_submit', { status: 'error', project_type: typeVal });
@@ -983,7 +983,7 @@
           }
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Pošlji povpraševanje';
+            submitBtn.textContent = 'Pošlji sporočilo';
           }
         });
     });
