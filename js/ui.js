@@ -36,17 +36,17 @@
     },
     'skomina-hub': {
       id: 'skomina-hub',
-      title: 'Moj landing page',
-      kicker: 'OSEBNI HUB & WEBGL',
+      title: 'Skomina Hub',
+      kicker: 'OSEBNA STRAN',
       domain: 'skomina.si',
       url: 'https://skomina.si',
       github: 'https://github.com/Voixy25/skomina-hub',
-      image: 'media/hub.jpg?v=20261214b',
-      imageWebp: 'media/hub.webp?v=20261214b',
+      image: 'media/hub.jpg?v=20261214d',
+      imageWebp: 'media/hub.webp?v=20261214d',
       imageAlt: 'Predogled spletnega središča skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
       tech: ['WebGL2', 'GLSL Shaders', '2D Optics', 'SL / EN', 'ES moduli'],
       challenge: 'Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.',
-      solution: 'Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT):2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.',
+      solution: 'Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.',
       result: 'Odzivna 3D optična izkušnja brez zunanjih JS odvisnosti, ki podpira upravljanje s kazalcem ali sledilno ploščico.',
       deliverables: [
         'Dvostopenjski WebGL2 / GLSL in Canvas 2D cevovod brez zunanjih JS knjižnic',
@@ -314,7 +314,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261214b', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261214d', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -622,7 +622,7 @@
       var renderedId = window.turnstile.render(slot, {
         sitekey: sitekey,
         action: action,
-        theme: 'dark',
+        theme: 'light',
         size: slot.parentElement.clientWidth < 300 ? 'compact' : 'flexible',
         callback: function (token) {
           turnstileToken = token || '';
