@@ -1,6 +1,6 @@
 /*
  * DSSS — interactive UI controller.
- * Handles mobile drawer, 3D motion toggle, project filtering & JSON sync,
+ * Handles mobile drawer, 3D motion preferences, project presentation & JSON sync,
  * case-study & privacy dialogs, service pre-fill, email copy,
  * and AJAX contact form with anti-spam.
  */
@@ -23,7 +23,6 @@
       image: 'media/vina.jpg',
       imageWebp: 'media/vina.webp',
       imageAlt: 'Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini',
-      tags: ['Splet', 'Optimizacija', 'Interaktivna grafika'],
       tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'SVG animacije', 'SL / EN / IT', 'Schema.org'],
       challenge: 'Družinska vinska klet je potrebovala pregledno trojezično predstavitev vin in degustacij s prikazom vinogradov ter enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali počasnih večstranskih predlog.',
       solution: 'Zgrajen je bil lahek statični splet brez zunanjih ogrodij: preklapljanje med slovenščino, angleščino in italijanščino s hreflang vstopnimi stranmi, animirana SVG trta ob drsenju, zakasnjena inicializacija zemljevida Leaflet prek IntersectionObserverja in koledar za rezervacije z zanesljivim e-poštnim nadomestilom.',
@@ -37,15 +36,14 @@
     },
     'skomina-hub': {
       id: 'skomina-hub',
-      title: 'Skomina Hub',
+      title: 'Moj landing page',
       kicker: 'OSEBNI HUB & WEBGL',
       domain: 'skomina.si',
       url: 'https://skomina.si',
       github: 'https://github.com/Voixy25/skomina-hub',
-      image: 'media/hub.jpg',
-      imageWebp: 'media/hub.webp',
+      image: 'media/hub.jpg?v=20261214b',
+      imageWebp: 'media/hub.webp?v=20261214b',
       imageAlt: 'Predogled spletnega središča skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
-      tags: ['Splet', 'Optimizacija', 'Interaktivna grafika'],
       tech: ['WebGL2', 'GLSL Shaders', '2D Optics', 'SL / EN', 'ES moduli'],
       challenge: 'Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.',
       solution: 'Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT):2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.',
@@ -114,15 +112,14 @@
       }
     });
 
-    document.addEventListener('click', function (e) {
-      if (
-        toggle.getAttribute('aria-expanded') === 'true' &&
-        header &&
-        !header.contains(e.target)
-      ) {
+    function closeOutsideHeader(e) {
+      if (toggle.getAttribute('aria-expanded') === 'true' && header && !header.contains(e.target)) {
         setOpen(false);
       }
-    });
+    }
+
+    document.addEventListener('click', closeOutsideHeader);
+    document.addEventListener('focusin', closeOutsideHeader);
 
     var desktopQuery = window.matchMedia('(min-width: 901px)');
     function onDesktop(e) {
@@ -138,64 +135,26 @@
   function initMotionToggle() {
     var btn = document.getElementById('motion-toggle');
     if (!btn) return;
-    var labelEl = btn.querySelector('.motion-label');
     var reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var motionEnabled = !reducedQuery.matches;
 
-    function getApi() {
-      return window.DSSS && window.DSSS.motion ? window.DSSS.motion : null;
+    function setMotion(enabled) {
+      motionEnabled = enabled;
+      document.body.classList.toggle('motion-paused', !enabled);
+      btn.setAttribute('aria-pressed', String(enabled));
+      btn.title = enabled ? 'Ustavi animacijo' : 'Predvajaj animacijo';
+      document.dispatchEvent(new CustomEvent('dsss:motionchange', { detail: { enabled: enabled } }));
     }
 
-    function readInitialState() {
-      var api = getApi();
-      if (api && typeof api.isEnabled === 'function') {
-        return Boolean(api.isEnabled());
-      }
-      if (api && typeof api.enabled === 'boolean') {
-        return api.enabled;
-      }
-      return !reducedQuery.matches;
-    }
-
-    var motionEnabled = readInitialState();
-
-    function syncUI(enabled) {
-      motionEnabled = Boolean(enabled);
-      btn.setAttribute('aria-pressed', motionEnabled ? 'true' : 'false');
-      if (labelEl) {
-        labelEl.textContent = motionEnabled ? '3D vklopljen' : '3D izklopljen';
-      }
-      document.body.classList.toggle('motion-paused', !motionEnabled);
-    }
-
-    syncUI(motionEnabled);
-
+    btn.setAttribute('aria-label', 'Animacija 3D vozla');
+    setMotion(motionEnabled);
     btn.addEventListener('click', function () {
-      var api = getApi();
-      if (api && typeof api.toggle === 'function') {
-        var result = api.toggle();
-        if (typeof result === 'boolean') {
-          motionEnabled = result;
-        } else if (typeof api.isEnabled === 'function') {
-          motionEnabled = Boolean(api.isEnabled());
-        } else {
-          motionEnabled = !motionEnabled;
-        }
-      } else {
-        motionEnabled = !motionEnabled;
-      }
-      syncUI(motionEnabled);
+      setMotion(!motionEnabled);
       track('motion_toggle', { enabled: motionEnabled });
     });
 
-    document.addEventListener('dsss:motionchange', function (e) {
-      if (e && e.detail && typeof e.detail.enabled === 'boolean') {
-        syncUI(e.detail.enabled);
-      }
-    });
-
     function onReducedChange(e) {
-      if (getApi()) return;
-      syncUI(!e.matches);
+      setMotion(!e.matches);
     }
     if (reducedQuery.addEventListener) reducedQuery.addEventListener('change', onReducedChange);
     else if (reducedQuery.addListener) reducedQuery.addListener(onReducedChange);
@@ -222,67 +181,8 @@
   }
 
   /* ------------------------------------------------------------------
-   * Projects: Filtering, Counter, Dynamic JSON Sync & Safe Rendering
+   * Projects: Static Previews, Dynamic JSON Sync & Safe Rendering
    * ------------------------------------------------------------------ */
-  var activeFilter = 'all';
-
-  function parseTags(str) {
-    if (!str) return [];
-    var sep = str.indexOf('|') !== -1 ? '|' : (str.indexOf(',') !== -1 ? ',' : ' ');
-    return str.split(sep).map(function (t) {
-      return t.trim();
-    }).filter(Boolean);
-  }
-
-  function applyProjectFilter(filterValue) {
-    activeFilter = filterValue || 'all';
-    var grid = document.getElementById('projects-grid');
-    var countEl = document.getElementById('project-count');
-    var emptyEl = document.getElementById('projects-empty');
-    if (!grid) return;
-
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
-    var visibleCount = 0;
-
-    cards.forEach(function (card) {
-      var tags = parseTags(card.getAttribute('data-tags') || '');
-      var matches = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
-      card.classList.toggle('is-hidden', !matches);
-      if (matches) visibleCount++;
-    });
-
-    if (countEl) {
-      var formatted = String(visibleCount);
-      countEl.textContent = formatted;
-      countEl.setAttribute('aria-label', 'Število prikazanih projektov: ' + formatted);
-    }
-
-    if (emptyEl) {
-      if (visibleCount === 0) emptyEl.removeAttribute('hidden');
-      else emptyEl.setAttribute('hidden', '');
-    }
-  }
-
-  function initProjectFilters() {
-    var bar = document.querySelector('.filter-bar');
-    if (!bar) return;
-    var chips = Array.prototype.slice.call(bar.querySelectorAll('.filter-chip'));
-
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        var filter = chip.getAttribute('data-filter') || 'all';
-        chips.forEach(function (c) {
-          var active = c === chip;
-          c.classList.toggle('is-active', active);
-          c.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        applyProjectFilter(filter);
-      });
-    });
-
-    applyProjectFilter('all');
-  }
-
   function normalizeProject(raw) {
     if (!raw || typeof raw !== 'object') return null;
     var id = raw.id || raw.slug || slugify(raw.title || raw.name || raw.domain);
@@ -296,13 +196,13 @@
       id: id,
       title: raw.title || raw.name || existing.title || id,
       kicker: String(rawKicker),
+      summary: raw.summary || raw.description || '',
       domain: raw.domain || existing.domain || '',
       url: raw.url || raw.liveUrl || existing.url || '#',
       github: raw.github || raw.repo || raw.repoUrl || raw.githubUrl || existing.github || '',
       image: raw.image || raw.imageFallback || raw.poster || existing.image || '',
       imageWebp: raw.imageWebp || raw.webp || existing.imageWebp || '',
       imageAlt: raw.imageAlt || raw.alt || existing.imageAlt || ('Predogled projekta ' + (raw.title || existing.title || id)),
-      tags: Array.isArray(raw.tags) ? raw.tags : (Array.isArray(raw.categories) ? raw.categories : (existing.tags || ['Splet'])),
       tech: Array.isArray(raw.tech) ? raw.tech : (Array.isArray(raw.stack) ? raw.stack : (existing.tech || [])),
       challenge: cs.challenge || raw.challenge || raw.izziv || existing.challenge || '',
       solution: cs.solution || raw.solution || raw.resitev || existing.solution || '',
@@ -315,7 +215,6 @@
     var article = document.createElement('article');
     article.className = 'project-card';
     article.setAttribute('data-project-id', project.id);
-    article.setAttribute('data-tags', (project.tags || ['Splet']).join('|'));
 
     var thumb = document.createElement('div');
     thumb.className = 'project-thumb';
@@ -354,48 +253,12 @@
     var body = document.createElement('div');
     body.className = 'project-body';
 
-    var top = document.createElement('div');
-    top.className = 'project-top';
-    var kicker = document.createElement('span');
-    kicker.className = 'project-kicker';
-    kicker.textContent = project.kicker;
-    var domain = document.createElement('span');
-    domain.className = 'project-domain';
-    domain.textContent = project.domain;
-    top.appendChild(kicker);
-    top.appendChild(domain);
-
     var title = document.createElement('h3');
     title.className = 'project-title';
     title.textContent = project.title;
 
-    var techList = document.createElement('ul');
-    techList.className = 'tech-list';
-    techList.setAttribute('aria-label', 'Uporabljene tehnologije');
-    (project.tech || []).forEach(function (item) {
-      var li = document.createElement('li');
-      li.textContent = item;
-      techList.appendChild(li);
-    });
-
-    var dl = document.createElement('dl');
-    dl.className = 'case-mini';
-    [
-      ['Izziv', project.challenge],
-      ['Rešitev', project.solution],
-      ['Rezultat', project.result]
-    ].forEach(function (pair) {
-      if (!pair[1]) return;
-      var row = document.createElement('div');
-      row.className = 'case-mini-row';
-      var dt = document.createElement('dt');
-      dt.textContent = pair[0];
-      var dd = document.createElement('dd');
-      dd.textContent = pair[1];
-      row.appendChild(dt);
-      row.appendChild(dd);
-      dl.appendChild(row);
-    });
+    var summary = document.createElement('p');
+    summary.textContent = project.summary || project.solution;
 
     var actions = document.createElement('div');
     actions.className = 'project-actions';
@@ -417,14 +280,14 @@
     modalBtn.className = 'btn btn-ghost btn-sm';
     modalBtn.setAttribute('data-project-modal', project.id);
     modalBtn.textContent = 'Več o projektu';
+    modalBtn.setAttribute('aria-label', 'Več o projektu ' + project.title);
+    liveLink.setAttribute('aria-label', 'Ogled projekta ' + project.title);
 
     actions.appendChild(liveLink);
     actions.appendChild(modalBtn);
 
-    body.appendChild(top);
     body.appendChild(title);
-    body.appendChild(techList);
-    body.appendChild(dl);
+    body.appendChild(summary);
     body.appendChild(actions);
 
     article.appendChild(thumb);
@@ -433,9 +296,6 @@
   }
 
   function syncExistingCardMedia(card, project) {
-    if (Array.isArray(project.tags) && project.tags.length) {
-      card.setAttribute('data-tags', project.tags.join('|'));
-    }
     var titleEl = card.querySelector('.project-title');
     if (titleEl && project.title && titleEl.textContent !== project.title) {
       titleEl.textContent = project.title;
@@ -454,7 +314,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261128b', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261214b', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -480,8 +340,6 @@
             grid.appendChild(createProjectCardElement(normalized));
           }
         });
-
-        applyProjectFilter(activeFilter);
       })
       .catch(function () {
         // Pre-rendered HTML cards and embedded project data stay active if JSON is absent.
@@ -765,6 +623,7 @@
         sitekey: sitekey,
         action: action,
         theme: 'dark',
+        size: slot.parentElement.clientWidth < 300 ? 'compact' : 'flexible',
         callback: function (token) {
           turnstileToken = token || '';
         },
@@ -992,11 +851,23 @@
   /* ------------------------------------------------------------------
    * Bootstrap
    * ------------------------------------------------------------------ */
+  function initLocalClock() {
+    const clock = document.getElementById('local-time');
+    if (clock) {
+      const format = new Intl.DateTimeFormat('sl-SI', {
+        timeZone: 'Europe/Ljubljana', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      const updateClock = () => { clock.textContent = format.format(new Date()); };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+  }
+
   function init() {
+    initLocalClock();
     Array.prototype.slice.call(document.querySelectorAll('.project-thumb img')).forEach(bindImageFallback);
     initMobileNav();
     initMotionToggle();
-    initProjectFilters();
     initModals();
     initInteractions();
     initTurnstileIfConfigured();

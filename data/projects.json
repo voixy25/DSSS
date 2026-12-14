@@ -32,7 +32,7 @@
   },
   {
     "id": "skomina-hub",
-    "title": "Skomina Hub",
+    "title": "Moj landing page",
     "category": "Osebni hub & WebGL",
     "domain": "skomina.si",
     "url": "https://skomina.si",
@@ -50,8 +50,8 @@
       "SL / EN",
       "ES moduli"
     ],
-    "imageWebp": "media/hub.webp",
-    "imageFallback": "media/hub.jpg",
+    "imageWebp": "media/hub.webp?v=20261214b",
+    "imageFallback": "media/hub.jpg?v=20261214b",
     "imageAlt": "Predogled spletnega središča skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe",
     "summary": "Minimalistično osebno vozlišče z interaktivno 3D WebGL2 stekleno prizmo in spektralnim lomom svetlobe v realnem času, zgrajeno brez zunanjih knjižnic.",
     "caseStudy": {
