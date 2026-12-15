@@ -32,7 +32,7 @@
 
   <link rel="preload" href="media/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261215e">
+  <link rel="stylesheet" href="css/style.css?v=20261215g">
 
   <script type="application/ld+json">
   {
@@ -180,8 +180,8 @@
                 <small>Vinarstvo &amp; degustacije</small>
               </div>
               <picture>
-                <source type="image/webp" srcset="media/vina.webp?v=20261215e">
-                <img src="media/vina.jpg?v=20261215e" width="1200" height="750" loading="eager" decoding="async" alt="Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini">
+                <source type="image/webp" srcset="media/vina.webp?v=20261215g">
+                <img src="media/vina.jpg?v=20261215g" width="1200" height="750" loading="eager" decoding="async" alt="Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini">
               </picture>
             </div>
             <div class="project-body">
@@ -341,7 +341,7 @@
       <button type="button" class="modal-close" data-close-modal aria-label="Zapri podrobnosti projekta">&times;</button>
     </div>
     <div class="modal-body">
-      <div class="modal-preview">
+      <a class="modal-preview" id="project-modal-preview" href="#" target="_blank" rel="noopener noreferrer">
         <div class="thumb-fallback" aria-hidden="true">
           <span id="project-modal-fallback-domain"></span>
           <small>Študija primera</small>
@@ -350,7 +350,8 @@
           <source id="project-modal-webp" type="image/webp">
           <img id="project-modal-img" alt="" width="1200" height="750" loading="lazy" decoding="async">
         </picture>
-      </div>
+        <span class="preview-go" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
 
       <ul id="project-modal-tech" class="tech-list" aria-label="Tehnologije projekta"></ul>
 
@@ -424,8 +425,8 @@
   </dialog>
 
   <script src="js/analytics.js?v=20261120" defer></script>
-  <script src="js/ui.js?v=20261215e" defer></script>
+  <script src="js/ui.js?v=20261215g" defer></script>
   <script src="js/tilt.js?v=20261215a" defer></script>
-  <script src="js/sculpture.js?v=20261215e" defer></script>
+  <script src="js/sculpture.js?v=20261215g" defer></script>
 </body>
 </html>

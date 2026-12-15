@@ -400,6 +400,9 @@
       var room = window.innerHeight - headerH;
       var offset = rect.height < room ? (room - rect.height) / 2 : 0;
       var top = window.scrollY + rect.top - headerH - offset;
+      // Scroll at least past the clicked arrow so it leaves the view.
+      var passArrow = window.scrollY + btn.getBoundingClientRect().bottom - headerH + 8;
+      top = Math.max(top, passArrow);
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
       // Keyboard activation (detail 0): move focus to the new section so Tab continues there.
@@ -537,6 +540,23 @@
           li.textContent = item;
           deliverablesEl.appendChild(li);
         });
+      }
+
+      var previewEl = document.getElementById('project-modal-preview');
+      if (previewEl) {
+        if (project.url) {
+          previewEl.href = project.url;
+          previewEl.removeAttribute('aria-disabled');
+          previewEl.removeAttribute('tabindex');
+          previewEl.setAttribute('aria-label', 'Odpri spletno stran ' + project.title + ' v novem zavihku');
+          previewEl.setAttribute('data-track-project', project.id);
+        } else {
+          previewEl.removeAttribute('href');
+          previewEl.setAttribute('aria-disabled', 'true');
+          previewEl.setAttribute('tabindex', '-1');
+          previewEl.removeAttribute('aria-label');
+          previewEl.removeAttribute('data-track-project');
+        }
       }
 
       if (liveEl) {

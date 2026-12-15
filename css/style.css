@@ -211,6 +211,20 @@ img { max-width: 100%; height: auto; }
 .thumb-fallback { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 8px; }
 .project-thumb picture, .modal-preview picture { position: relative; }
 .project-thumb img, .modal-preview img { width: 100%; transition: transform .55s var(--ease); }
+a.modal-preview { display: block; }
+a.modal-preview img { transition: transform .45s var(--ease), filter .3s ease-out; }
+.preview-go { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; place-items: center; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: var(--accent); color: var(--bg); box-shadow: 0 12px 28px -10px var(--shadow-tint); opacity: 0; scale: .9; pointer-events: none; transition: opacity .2s ease-out, scale .25s var(--ease); }
+a.modal-preview[href]:focus-visible img { filter: blur(2px) brightness(.85); transform: scale(1.04); }
+a.modal-preview[href]:focus-visible .preview-go { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  a.modal-preview[href]:hover img { filter: blur(2px) brightness(.85); transform: scale(1.04); }
+  a.modal-preview[href]:hover .preview-go { opacity: 1; scale: 1; }
+}
+@media (hover: none) {
+  a.modal-preview:not([href]) .preview-go { display: none; }
+  .preview-go { top: auto; left: auto; right: 10px; bottom: 10px; width: 32px; height: 32px; margin: 0; opacity: 1; scale: 1; }
+  .preview-go svg { width: 16px; height: 16px; }
+}
 img.is-fallback { opacity: 0; }
 .project-next { position: relative; z-index: 1; grid-column: 1 / -1; justify-self: center; display: grid; place-items: center; width: 44px; height: 44px; margin-top: clamp(28px, 3vw, 44px); border: 1px solid var(--rule); border-radius: 50%; color: var(--muted); }
 .project-next svg { transition: translate 150ms ease-out; }
@@ -463,5 +477,6 @@ input::placeholder, textarea::placeholder { color: #465175; color: oklch(.441 .0
   *, *::before, *::after { transition: none !important; }
   .project-card:has(.btn-ghost:is(:hover, :focus-visible)) img { transform: none; }
   .project-thumb, .project-thumb.is-tilting { transform: none; box-shadow: none; }
+  a.modal-preview img { transform: none !important; }
   .project-thumb.is-tilting::after { opacity: 0; }
 }
