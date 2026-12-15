@@ -340,10 +340,74 @@
             grid.appendChild(createProjectCardElement(normalized));
           }
         });
+        refreshProjectSteppers();
       })
       .catch(function () {
         // Pre-rendered HTML cards and embedded project data stay active if JSON is absent.
       });
+  }
+
+  /* ------------------------------------------------------------------
+   * Project stepper: one click jumps to the next project
+   * ------------------------------------------------------------------ */
+  var STEP_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+
+  function stepTarget(card) {
+    var next = card.nextElementSibling;
+    while (next && !next.classList.contains('project-card')) next = next.nextElementSibling;
+    return next || document.getElementById('znanja');
+  }
+
+  function stepLabel(target) {
+    if (!target) return '';
+    if (target.classList.contains('project-card')) {
+      var title = target.querySelector('.project-title');
+      return 'Naslednji projekt' + (title ? ': ' + title.textContent.trim() : '');
+    }
+    return 'Naprej na znanja';
+  }
+
+  function refreshProjectSteppers() {
+    var grid = document.getElementById('projects-grid');
+    if (!grid) return;
+    Array.prototype.slice.call(grid.querySelectorAll('.project-card')).forEach(function (card) {
+      var btn = card.querySelector('.project-next');
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'project-next';
+        btn.innerHTML = STEP_ICON;
+        card.appendChild(btn);
+      }
+      var label = stepLabel(stepTarget(card));
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    });
+  }
+
+  function initProjectStepper() {
+    var grid = document.getElementById('projects-grid');
+    if (!grid) return;
+    refreshProjectSteppers();
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.project-next');
+      if (!btn) return;
+      var target = stepTarget(btn.closest('.project-card'));
+      if (!target) return;
+      var header = document.getElementById('site-header');
+      var headerH = header ? header.getBoundingClientRect().height : 0;
+      var rect = target.getBoundingClientRect();
+      var room = window.innerHeight - headerH;
+      var offset = rect.height < room ? (room - rect.height) / 2 : 0;
+      var top = window.scrollY + rect.top - headerH - offset;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+      // Keyboard activation (detail 0): move focus to the new section so Tab continues there.
+      if (e.detail === 0) {
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -886,6 +950,7 @@
     initMobileNav();
     initMotionToggle();
     initModals();
+    initProjectStepper();
     initInteractions();
     initTurnstileIfConfigured();
     initContactForm();

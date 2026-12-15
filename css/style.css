@@ -212,6 +212,13 @@ img { max-width: 100%; height: auto; }
 .project-thumb picture, .modal-preview picture { position: relative; }
 .project-thumb img, .modal-preview img { width: 100%; transition: transform .55s var(--ease); }
 img.is-fallback { opacity: 0; }
+.project-next { position: relative; z-index: 1; grid-column: 1 / -1; justify-self: center; display: grid; place-items: center; width: 44px; height: 44px; margin-top: clamp(28px, 3vw, 44px); border: 1px solid var(--rule); border-radius: 50%; color: var(--muted); }
+.project-next svg { transition: translate 150ms ease-out; }
+.project-card[tabindex='-1']:focus, #znanja:focus { outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  .project-next:hover { color: var(--ink); border-color: var(--rule-strong); }
+  .project-next:hover svg { translate: 0 2px; }
+}
 .project-card { perspective: 1100px; }
 .project-thumb { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-origin: 50% 50%; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
 .project-thumb::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 55%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); opacity: 0; transition: opacity .4s var(--ease); }
