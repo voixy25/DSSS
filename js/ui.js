@@ -20,18 +20,18 @@
       domain: 'vina.skomina.si',
       url: 'https://vina.skomina.si',
       github: 'https://github.com/Voixy25/VinaSkomina',
-      image: 'media/vina.jpg',
-      imageWebp: 'media/vina.webp',
+      image: 'media/vina.jpg?v=20261215',
+      imageWebp: 'media/vina.webp?v=20261215',
       imageAlt: 'Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini',
-      tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'SVG animacije', 'SL / EN / IT', 'Schema.org'],
+      tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'Blog + llms.txt', 'SL / EN / IT', 'Schema.org'],
       challenge: 'Družinska vinska klet je potrebovala pregledno trojezično predstavitev vin in degustacij s prikazom vinogradov ter enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali počasnih večstranskih predlog.',
-      solution: 'Zgrajen je bil lahek statični splet brez zunanjih ogrodij: preklapljanje med slovenščino, angleščino in italijanščino s hreflang vstopnimi stranmi, animirana SVG trta ob drsenju, zakasnjena inicializacija zemljevida Leaflet prek IntersectionObserverja in koledar za rezervacije z zanesljivim e-poštnim nadomestilom.',
-      result: 'Enotna statična stran z WebP slikami, prednostnim nalaganjem hero fotografije in neposredno oddajo povpraševanj za degustacije ter nakup vina brez vzdrževanja zalednega strežnika.',
+      solution: 'Stran je prenovljena kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.',
+      result: 'Hitra statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije in nakup vina brez zalednega strežnika.',
       deliverables: [
-        'Trojezična izvedba (SL / EN / IT) s hreflang vstopnimi stranmi',
-        'Animirana SVG trta ob drsenju in zakasnjena inicializacija zemljevida Leaflet',
+        'Prenova v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi',
+        'Strukturirani podatki (Winery, Offer, FAQPage), blog in llms.txt',
         'Koledar ter obrazec za povpraševanja glede degustacij z e-poštnim nadomestilom',
-        'Optimizirane WebP fotografije in prednostno nalaganje hero slike'
+        'Lokalno gostovane pisave in zemljevid Leaflet, ki se naloži šele na klik'
       ]
     },
     'skomina-hub': {
