@@ -159,12 +159,18 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     refresh();
   }).observe(canvas);
-  canvas.addEventListener('pointermove', e => {
+  // The knot follows the pointer anywhere over the hero, not only over the canvas.
+  const gazeArea = canvas.closest('.hero') || canvas;
+  const clampHalf = v => Math.max(-.5, Math.min(.5, v));
+  gazeArea.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch' || document.body.classList.contains('motion-paused')) return;
-    targetPitch = (e.offsetY / canvas.clientHeight - .5) * .8;
-    targetYaw = (e.offsetX / canvas.clientWidth - .5) * .8;
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    targetPitch = clampHalf((e.clientY - box.top) / box.height - .5) * .8;
+    targetYaw = clampHalf((e.clientX - box.left) / box.width - .5) * .8;
+    refresh();
   });
-  canvas.addEventListener('pointerleave', () => { targetPitch = targetYaw = 0; });
+  gazeArea.addEventListener('pointerleave', () => { targetPitch = targetYaw = 0; });
   canvas.addEventListener('webglcontextlost', () => {
     cancelAnimationFrame(frame);
     canvas.classList.remove('ready');

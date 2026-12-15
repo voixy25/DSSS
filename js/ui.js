@@ -554,8 +554,10 @@
           }
           track('email_copy', { email: email });
           if (copyTimer) window.clearTimeout(copyTimer);
+          copyBtn.classList.add('is-copied');
           copyTimer = window.setTimeout(function () {
             if (copyStatus) copyStatus.textContent = '';
+            copyBtn.classList.remove('is-copied');
           }, 3000);
         }
 
@@ -676,8 +678,20 @@
 
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+    function validateName(value) {
+      return value.length < 2 ? 'Prosimo, vnesite svoje ime ali naziv podjetja.' : '';
+    }
+
+    function validateEmail(value) {
+      return EMAIL_RE.test(value) ? '' : 'Prosimo, vnesite veljaven e-poštni naslov.';
+    }
+
+    function validateMessage(value) {
+      return value.length < 10 ? 'Prosimo, napišite kratko sporočilo (najmanj 10 znakov).' : '';
+    }
+
     function setFieldError(input, errorEl, msg) {
-      if (errorEl) errorEl.textContent = msg || '';
+      if (errorEl && errorEl.textContent !== (msg || '')) errorEl.textContent = msg || '';
       if (input) {
         if (msg) input.setAttribute('aria-invalid', 'true');
         else input.removeAttribute('aria-invalid');
@@ -722,14 +736,29 @@
       statusEl.appendChild(document.createTextNode('.'));
     }
 
+    // Punish late: validate a field when the visitor leaves it, then re-check
+    // live on input only while it is flagged, so the error clears as soon as it is fixed.
+    // Postel's law: trim stray whitespace silently instead of rejecting it.
     [
-      [nameInput, errorEls.name],
-      [emailInput, errorEls.email],
-      [messageInput, errorEls.message]
-    ].forEach(function (pair) {
-      if (!pair[0]) return;
-      pair[0].addEventListener('input', function () {
-        setFieldError(pair[0], pair[1], '');
+      [nameInput, errorEls.name, validateName],
+      [emailInput, errorEls.email, validateEmail],
+      [messageInput, errorEls.message, validateMessage]
+    ].forEach(function (group) {
+      var input = group[0];
+      var errorEl = group[1];
+      var validate = group[2];
+      if (!input) return;
+      input.addEventListener('blur', function () {
+        if (!document.hasFocus()) return;
+        var trimmed = input.value.trim();
+        if (trimmed !== input.value) input.value = trimmed;
+        if (trimmed === '' && !input.hasAttribute('aria-invalid')) return;
+        setFieldError(input, errorEl, validate(trimmed));
+      });
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          setFieldError(input, errorEl, validate(input.value.trim()));
+        }
       });
     });
 
@@ -752,26 +781,14 @@
 
       var firstInvalid = null;
 
-      if (nameVal.length < 2) {
-        setFieldError(nameInput, errorEls.name, 'Prosimo, vnesite svoje ime ali naziv podjetja.');
-        firstInvalid = firstInvalid || nameInput;
-      } else {
-        setFieldError(nameInput, errorEls.name, '');
-      }
-
-      if (!EMAIL_RE.test(emailVal)) {
-        setFieldError(emailInput, errorEls.email, 'Prosimo, vnesite veljaven e-poštni naslov.');
-        firstInvalid = firstInvalid || emailInput;
-      } else {
-        setFieldError(emailInput, errorEls.email, '');
-      }
-
-      if (msgVal.length < 10) {
-        setFieldError(messageInput, errorEls.message, 'Prosimo, napišite kratko sporočilo (najmanj 10 znakov).');
-        firstInvalid = firstInvalid || messageInput;
-      } else {
-        setFieldError(messageInput, errorEls.message, '');
-      }
+      [
+        [nameInput, errorEls.name, validateName(nameVal)],
+        [emailInput, errorEls.email, validateEmail(emailVal)],
+        [messageInput, errorEls.message, validateMessage(msgVal)]
+      ].forEach(function (check) {
+        setFieldError(check[0], check[1], check[2]);
+        if (check[2]) firstInvalid = firstInvalid || check[0];
+      });
 
       if (firstInvalid) {
         firstInvalid.focus();

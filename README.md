@@ -1,13 +1,13 @@
 # DSSS portfolio
 
-Source of the portfolio and services page of DSSS (Domen Skomina Spletne Storitve). Single page in Slovenian: projects, services, indicative prices, about and contact form.
+Source of the portfolio and services page of DSSS (Domen Skomina Spletne Storitve). Single page in Slovenian: projects, skills, about and contact form.
 
 **Live:** https://portfolio.skomina.si
 
 ## Stack
 
 - HTML, CSS and vanilla JavaScript, no build step
-- three.js r150 from jsDelivr for the particle and fluid background
+- Custom WebGL2 trefoil sculpture, no third-party libraries
 - Self-hosted Geist and Geist Mono fonts (license in `media/fonts/OFL.txt`)
 - Contact form through FormSubmit with Cloudflare Turnstile
 
@@ -21,8 +21,8 @@ Then open http://localhost:8000. Use a server rather than opening the file direc
 
 - `index.html` - page content, meta tags and JSON-LD
 - `css/style.css` - styles
-- `js/main.js` - renderer, camera and frame loop
-- `js/fluid.js`, `js/particles.js` - background simulation
+- `js/sculpture.js` - WebGL2 trefoil in the hero
+- `js/tilt.js` - project screenshots tilt toward the pointer
 - `js/ui.js` - navigation, project filters, dialogs, contact form
 - `js/analytics.js` - in-memory event counters, no cookies
 - `data/projects.json` - project data
