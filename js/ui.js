@@ -340,7 +340,7 @@
             grid.appendChild(createProjectCardElement(normalized));
           }
         });
-        refreshProjectSteppers();
+        scheduleStepUpdate();
       })
       .catch(function () {
         // Pre-rendered HTML cards and embedded project data stay active if JSON is absent.
@@ -348,69 +348,116 @@
   }
 
   /* ------------------------------------------------------------------
-   * Project stepper: one click jumps to the next project
+   * Floating section stepper: one click scrolls to the next section
+   * or project; at the end it flips to "back to top".
    * ------------------------------------------------------------------ */
-  var STEP_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  var STEP_SECTIONS = [
+    ['projekti', 'Izbrani projekti'],
+    ['znanja', 'Znanja'],
+    ['o-meni', 'O meni'],
+    ['kontakt', 'Kontakt']
+  ];
+  var STEP_MIN_ADVANCE = 8;
 
-  function stepTarget(card) {
-    var next = card.nextElementSibling;
-    while (next && !next.classList.contains('project-card')) next = next.nextElementSibling;
-    return next || document.getElementById('znanja');
+  function headerHeight() {
+    var header = document.getElementById('site-header');
+    return header ? header.getBoundingClientRect().height : 0;
   }
 
-  function stepLabel(target) {
-    if (!target) return '';
-    if (target.classList.contains('project-card')) {
-      var title = target.querySelector('.project-title');
-      return 'Naslednji projekt' + (title ? ': ' + title.textContent.trim() : '');
+  function collectStops() {
+    var stops = [];
+    STEP_SECTIONS.forEach(function (entry) {
+      var el = document.getElementById(entry[0]);
+      if (!el) return;
+      stops.push({ el: el, label: entry[1], center: false });
+      if (entry[0] !== 'projekti') return;
+      // Every project after the first gets its own stop, centred in view.
+      Array.prototype.slice.call(el.querySelectorAll('.project-card')).slice(1).forEach(function (card) {
+        var title = card.querySelector('.project-title');
+        stops.push({ el: card, label: title ? title.textContent.trim() : 'Naslednji projekt', center: true });
+      });
+    });
+    return stops;
+  }
+
+  function stopScrollTop(stop, headerH) {
+    var rect = stop.el.getBoundingClientRect();
+    var room = window.innerHeight - headerH;
+    var offset = stop.center && rect.height < room ? (room - rect.height) / 2 : 0;
+    var maxTop = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.min(maxTop, Math.max(0, window.scrollY + rect.top - headerH - offset));
+  }
+
+  function nextStop(fromY) {
+    var headerH = headerHeight();
+    var stops = collectStops();
+    for (var i = 0; i < stops.length; i++) {
+      var top = stopScrollTop(stops[i], headerH);
+      if (top > fromY + STEP_MIN_ADVANCE) return { stop: stops[i], top: top };
     }
-    return 'Naprej na znanja';
+    return null;
   }
 
-  function refreshProjectSteppers() {
-    var grid = document.getElementById('projects-grid');
-    if (!grid) return;
-    Array.prototype.slice.call(grid.querySelectorAll('.project-card')).forEach(function (card) {
-      var btn = card.querySelector('.project-next');
-      if (!btn) {
-        btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'project-next';
-        btn.innerHTML = STEP_ICON;
-        card.appendChild(btn);
-      }
-      var label = stepLabel(stepTarget(card));
+  var scheduleStepUpdate = function () {};
+
+  function initSectionStepper() {
+    var btn = document.getElementById('scroll-step');
+    if (!btn) return;
+    var pending = false;
+    // While a smooth scroll runs, steps continue from its destination, not from scrollY.
+    var travelTop = null;
+    var travelTimer = 0;
+    var TRAVEL_TIMEOUT = 1200;
+
+    function fromY() {
+      return travelTop === null ? window.scrollY : travelTop;
+    }
+
+    function endTravel() {
+      travelTop = null;
+      window.clearTimeout(travelTimer);
+      scheduleStepUpdate();
+    }
+
+    function update() {
+      pending = false;
+      var scrollable = document.documentElement.scrollHeight > window.innerHeight + STEP_MIN_ADVANCE;
+      var next = nextStop(fromY());
+      var atTop = fromY() < STEP_MIN_ADVANCE;
+      var label = next ? 'Naprej: ' + next.stop.label : 'Na vrh';
+      btn.hidden = !scrollable || (!next && atTop);
+      btn.classList.toggle('is-up', !next);
       btn.setAttribute('aria-label', label);
       btn.title = label;
-    });
-  }
+    }
 
-  function initProjectStepper() {
-    var grid = document.getElementById('projects-grid');
-    if (!grid) return;
-    refreshProjectSteppers();
-    grid.addEventListener('click', function (e) {
-      var btn = e.target.closest('.project-next');
-      if (!btn) return;
-      var target = stepTarget(btn.closest('.project-card'));
-      if (!target) return;
-      var header = document.getElementById('site-header');
-      var headerH = header ? header.getBoundingClientRect().height : 0;
-      var rect = target.getBoundingClientRect();
-      var room = window.innerHeight - headerH;
-      var offset = rect.height < room ? (room - rect.height) / 2 : 0;
-      var top = window.scrollY + rect.top - headerH - offset;
-      // Scroll at least past the clicked arrow so it leaves the view.
-      var passArrow = window.scrollY + btn.getBoundingClientRect().bottom - headerH + 8;
-      top = Math.max(top, passArrow);
+    scheduleStepUpdate = function () {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(update);
+    };
+
+    btn.addEventListener('click', function (e) {
+      var next = nextStop(fromY());
+      var top = next ? next.top : 0;
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
-      // Keyboard activation (detail 0): move focus to the new section so Tab continues there.
-      if (e.detail === 0) {
+      travelTop = reduced ? null : top;
+      window.clearTimeout(travelTimer);
+      if (!reduced) travelTimer = window.setTimeout(endTravel, TRAVEL_TIMEOUT);
+      window.scrollTo({ top: top, behavior: reduced ? 'auto' : 'smooth' });
+      scheduleStepUpdate();
+      // Keyboard activation (detail 0): hand focus to the section so Tab continues there.
+      var target = next ? next.stop.el : document.getElementById('main-content');
+      if (e.detail === 0 && target) {
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }
     });
+    window.addEventListener('scroll', scheduleStepUpdate, { passive: true });
+    window.addEventListener('scrollend', endTravel);
+    window.addEventListener('resize', scheduleStepUpdate);
+    window.addEventListener('load', scheduleStepUpdate);
+    update();
   }
 
   /* ------------------------------------------------------------------
@@ -970,7 +1017,7 @@
     initMobileNav();
     initMotionToggle();
     initModals();
-    initProjectStepper();
+    initSectionStepper();
     initInteractions();
     initTurnstileIfConfigured();
     initContactForm();
