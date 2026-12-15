@@ -365,16 +365,8 @@
 
   function collectStops() {
     var stops = [];
-    var grid = document.getElementById('projects-grid');
-    var first = grid && grid.querySelector('.project-screen');
-    if (first) stops.push({ el: first, label: 'Izbrani projekti' });
-    if (grid) {
-      Array.prototype.slice.call(grid.children).forEach(function (child) {
-        if (!child.classList.contains('project-card')) return;
-        var title = child.querySelector('.project-title');
-        stops.push({ el: child, label: title ? title.textContent.trim() : 'Naslednji projekt' });
-      });
-    }
+    var projects = document.querySelector('#projekti .project-screen');
+    if (projects) stops.push({ el: projects, label: 'Izbrani projekti' });
     STEP_SECTIONS.forEach(function (entry) {
       var el = document.getElementById(entry[0]);
       if (el) stops.push({ el: el, label: entry[1] });

@@ -71,6 +71,8 @@
     grid.addEventListener('pointermove', function (event) {
       if (!tiltAllowed()) return;
       var card = event.target.closest(CARD_SELECTOR);
+      // In the projects carousel only the card in front tilts.
+      if (card && grid.closest('.is-carousel') && !card.classList.contains('is-active')) return;
       var thumb = card && card.querySelector(THUMB_SELECTOR);
       if (!thumb) return;
       pending = { thumb: thumb, event: event };
@@ -98,6 +100,12 @@
     }
 
     document.addEventListener('dsss:motionchange', resetAll);
+    // Re-measure once the stack has finished moving (transition is 550ms).
+    var CAROUSEL_SETTLE_MS = 600;
+    document.addEventListener('dsss:carouselchange', function () {
+      resetAll();
+      window.setTimeout(function () { restBox = null; }, CAROUSEL_SETTLE_MS);
+    });
     window.addEventListener('scroll', function () { restBox = null; }, { passive: true });
     [finePointer, reducedMotion].forEach(function (query) {
       if (query.addEventListener) query.addEventListener('change', resetAll);
