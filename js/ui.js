@@ -36,7 +36,7 @@
     },
     'skomina-hub': {
       id: 'skomina-hub',
-      title: 'Skomina Hub',
+      title: 'Moja osebna stran',
       kicker: 'OSEBNA STRAN',
       domain: 'skomina.si',
       url: 'https://skomina.si',
@@ -314,7 +314,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261214d', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261215k', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -352,7 +352,6 @@
    * or project; at the end it flips to "back to top".
    * ------------------------------------------------------------------ */
   var STEP_SECTIONS = [
-    ['projekti', 'Izbrani projekti'],
     ['znanja', 'Znanja'],
     ['o-meni', 'O meni'],
     ['kontakt', 'Kontakt']
@@ -366,26 +365,40 @@
 
   function collectStops() {
     var stops = [];
+    var grid = document.getElementById('projects-grid');
+    var first = grid && grid.querySelector('.project-screen');
+    if (first) stops.push({ el: first, label: 'Izbrani projekti' });
+    if (grid) {
+      Array.prototype.slice.call(grid.children).forEach(function (child) {
+        if (!child.classList.contains('project-card')) return;
+        var title = child.querySelector('.project-title');
+        stops.push({ el: child, label: title ? title.textContent.trim() : 'Naslednji projekt' });
+      });
+    }
     STEP_SECTIONS.forEach(function (entry) {
       var el = document.getElementById(entry[0]);
-      if (!el) return;
-      stops.push({ el: el, label: entry[1], center: false });
-      if (entry[0] !== 'projekti') return;
-      // Every project after the first gets its own stop, centred in view.
-      Array.prototype.slice.call(el.querySelectorAll('.project-card')).slice(1).forEach(function (card) {
-        var title = card.querySelector('.project-title');
-        stops.push({ el: card, label: title ? title.textContent.trim() : 'Naslednji projekt', center: true });
-      });
+      if (el) stops.push({ el: el, label: entry[1] });
     });
+    // Page end: skipped automatically when the last section already reaches it.
+    var footer = document.querySelector('.footer-inner');
+    if (footer) stops.push({ el: footer, label: 'Konec strani' });
     return stops;
   }
 
   function stopScrollTop(stop, headerH) {
+    // Align the stop's top edge under the header, past its divider line.
     var rect = stop.el.getBoundingClientRect();
-    var room = window.innerHeight - headerH;
-    var offset = stop.center && rect.height < room ? (room - rect.height) / 2 : 0;
+    var border = stop.el.clientTop;
     var maxTop = document.documentElement.scrollHeight - window.innerHeight;
-    return Math.min(maxTop, Math.max(0, window.scrollY + rect.top - headerH - offset));
+    return Math.min(maxTop, Math.max(0, Math.round(window.scrollY + rect.top - headerH + border)));
+  }
+
+  function syncFooterHeight() {
+    var footer = document.querySelector('.footer-inner');
+    if (!footer) return;
+    var value = footer.offsetHeight + 'px';
+    var root = document.documentElement;
+    if (root.style.getPropertyValue('--footer-h') !== value) root.style.setProperty('--footer-h', value);
   }
 
   function nextStop(fromY) {
@@ -455,8 +468,13 @@
     });
     window.addEventListener('scroll', scheduleStepUpdate, { passive: true });
     window.addEventListener('scrollend', endTravel);
-    window.addEventListener('resize', scheduleStepUpdate);
-    window.addEventListener('load', scheduleStepUpdate);
+    function relayout() {
+      syncFooterHeight();
+      scheduleStepUpdate();
+    }
+    window.addEventListener('resize', relayout);
+    window.addEventListener('load', relayout);
+    syncFooterHeight();
     update();
   }
 
