@@ -289,6 +289,7 @@ img.is-fallback { opacity: 0; }
 .skills a:first-child svg { top: 3px; }
 .bio, .contact-info { font-size: clamp(18px, 1.4vw, 22px); }
 .bio > p:first-child { font-size: 1.28em; color: var(--ink); line-height: 1.42; letter-spacing: -.023em; }
+.bio p a { text-decoration: underline; text-underline-offset: 4px; }
 .bio > * + * { margin-top: clamp(28px, 2.6vw, 36px); }
 #sodelovanje { padding-top: 14px; }
 .text-link { width: fit-content; min-height: 44px; gap: 10px; color: var(--accent); }
