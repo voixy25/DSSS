@@ -20,15 +20,15 @@
       domain: 'vina.skomina.si',
       url: 'https://vina.skomina.si',
       github: 'https://github.com/Voixy25/VinaSkomina',
-      image: 'media/vina.jpg?v=20261215b',
-      imageWebp: 'media/vina.webp?v=20261215b',
-      imageAlt: 'Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini',
+      image: 'media/vina.jpg?v=20261216a',
+      imageWebp: 'media/vina.webp?v=20261216a',
+      imageAlt: 'Predogled konceptne spletne strani Vina Skomina z zemljevidom vinogradov in degustacijami',
       tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'Blog + llms.txt', 'SL / EN / IT', 'Schema.org'],
-      challenge: 'Družinska vinska klet je potrebovala pregledno trojezično predstavitev vin in degustacij s prikazom vinogradov ter enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali počasnih večstranskih predlog.',
-      solution: 'Stran je prenovljena kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.',
-      result: 'Hitra statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije in nakup vina brez zalednega strežnika.',
+      challenge: 'Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.',
+      solution: 'Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.',
+      result: 'Lahka statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije brez zalednega strežnika.',
       deliverables: [
-        'Prenova v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi',
+        'Oblika v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi',
         'Strukturirani podatki (Winery, Offer, FAQPage), blog in llms.txt',
         'Koledar ter obrazec za povpraševanja glede degustacij z e-poštnim nadomestilom',
         'Lokalno gostovane pisave in zemljevid Leaflet, ki se naloži šele na klik'
@@ -314,7 +314,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261215k', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261216a', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -909,7 +909,7 @@
 
       var nameVal = nameInput ? nameInput.value.trim() : '';
       var emailVal = emailInput ? emailInput.value.trim() : '';
-      var typeVal = typeInput ? typeInput.value : 'Spletna stran';
+      var typeVal = typeInput ? typeInput.value : 'Spletna stran ali trgovina';
       var msgVal = messageInput ? messageInput.value.trim() : '';
       var honeyVal = honeyInput ? honeyInput.value.trim() : '';
 
@@ -988,7 +988,7 @@
           }
           form.reset();
           track('form_submit', { status: 'success', project_type: typeVal });
-          showSuccess('Hvala za sporočilo! Odgovorim v 1–2 delovnih dneh.');
+          showSuccess('Hvala za sporočilo! Odgovorim odzivno in neposredno na vaš e-naslov.');
         })
         .catch(function () {
           track('form_submit', { status: 'error', project_type: typeVal });

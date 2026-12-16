@@ -20,14 +20,14 @@
       "SL / EN / IT",
       "Schema.org"
     ],
-    "imageWebp": "media/vina.webp?v=20261215b",
-    "imageFallback": "media/vina.jpg?v=20261215b",
-    "imageAlt": "Predogled spletne strani Vina Skomina: degustacije vin v Vipavski dolini",
-    "summary": "Na strani družinske vinske kleti si lahko obiskovalci ogledajo zemljevid vinogradov in pošljejo povpraševanje za degustacijo v enem od treh jezikov.",
+    "imageWebp": "media/vina.webp?v=20261216a",
+    "imageFallback": "media/vina.jpg?v=20261216a",
+    "imageAlt": "Predogled konceptne spletne strani Vina Skomina z zemljevidom vinogradov in degustacijami",
+    "summary": "Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.",
     "caseStudy": {
-      "challenge": "Družinska vinska klet je potrebovala pregledno trojezično predstavitev vin in degustacij s prikazom vinogradov ter enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali počasnih večstranskih predlog.",
-      "solution": "Stran je prenovljena kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.",
-      "result": "Hitra statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije in nakup vina brez zalednega strežnika."
+      "challenge": "Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.",
+      "solution": "Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.",
+      "result": "Lahka statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije brez zalednega strežnika."
     }
   },
   {
