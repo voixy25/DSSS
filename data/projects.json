@@ -28,7 +28,13 @@
       "challenge": "Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.",
       "solution": "Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.",
       "result": "Lahka statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije brez zalednega strežnika."
-    }
+    },
+    "deliverables": [
+      "Oblika v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi",
+      "Strukturirani podatki (Winery, Offer, FAQPage), blog in llms.txt",
+      "Koledar ter obrazec za povpraševanja glede degustacij z e-poštnim nadomestilom",
+      "Lokalno gostovane pisave in zemljevid Leaflet, ki se naloži šele na klik"
+    ]
   },
   {
     "id": "skomina-hub",
@@ -58,6 +64,12 @@
       "challenge": "Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.",
       "solution": "Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.",
       "result": "Odzivna 3D optična izkušnja brez zunanjih JS odvisnosti, ki podpira upravljanje s kazalcem ali sledilno ploščico."
-    }
+    },
+    "deliverables": [
+      "Dvostopenjski WebGL2 / GLSL in Canvas 2D cevovod brez zunanjih JS knjižnic",
+      "2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo",
+      "Samodejni preklop na 2D platno in premor animacije izven zaslona",
+      "Dvojezični SL/EN vmesnik"
+    ]
   }
 ]

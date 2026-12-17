@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Domen Skomina · Portfolio</title>
-  <meta name="description" content="Domen Skomina, študent 2. letnika računalništva na UL FRI. Izdelava spletnih strani, spletnih trgovin, SEO/GEO optimizacija in sodelovanje prek študentske napotnice.">
+  <meta http-equiv="content-language" content="sl">
+  <title>Domen Skomina · Spletne strani, aplikacije in portfolio</title>
+  <meta name="description" content="Domen Skomina (UL FRI) · Portfolio projektov: spletne strani, aplikacije, SEO/GEO. Nova Gorica in Ljubljana, sodelovanje prek študentske napotnice.">
   <meta name="author" content="Domen Skomina">
   <meta name="theme-color" content="#0c0d10">
   <link rel="canonical" href="https://portfolio.skomina.si/">
+  <link rel="alternate" type="text/plain" href="/llms.txt">
 
   <link rel="icon" href="favicon.ico?v=20261214b" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=20261214b" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png?v=20261214b" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261214b" sizes="180x180">
 
-  <meta property="og:title" content="Domen Skomina · Portfolio">
-  <meta property="og:description" content="Domen Skomina, študent 2. letnika računalništva na UL FRI. Izdelava spletnih strani, spletnih trgovin, SEO/GEO optimizacija in sodelovanje prek študentske napotnice.">
+  <meta property="og:title" content="Domen Skomina · Spletne strani, aplikacije in portfolio">
+  <meta property="og:description" content="Domen Skomina (UL FRI) · Portfolio projektov: spletne strani, aplikacije, SEO/GEO. Nova Gorica in Ljubljana, sodelovanje prek študentske napotnice.">
   <meta property="og:url" content="https://portfolio.skomina.si/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Domen Skomina · Osebni portfolio">
@@ -26,13 +28,13 @@
   <meta property="og:image:alt" content="Domen Skomina · Osebni portfolio študenta računalništva (UL FRI)">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Domen Skomina · Portfolio">
-  <meta name="twitter:description" content="Domen Skomina, študent 2. letnika računalništva na UL FRI. Izdelava spletnih strani, spletnih trgovin, SEO/GEO optimizacija in sodelovanje prek študentske napotnice.">
+  <meta name="twitter:title" content="Domen Skomina · Spletne strani, aplikacije in portfolio">
+  <meta name="twitter:description" content="Domen Skomina (UL FRI) · Portfolio projektov: spletne strani, aplikacije, SEO/GEO. Nova Gorica in Ljubljana, sodelovanje prek študentske napotnice.">
   <meta name="twitter:image" content="https://portfolio.skomina.si/media/og-image.png?v=20261214c">
 
   <link rel="preload" href="media/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261216a">
+  <link rel="stylesheet" href="css/style.css?v=20261217a">
 
   <script type="application/ld+json">
   {
@@ -43,29 +45,77 @@
         "@id": "https://portfolio.skomina.si/#website",
         "url": "https://portfolio.skomina.si/",
         "name": "Domen Skomina · Osebni portfolio",
-        "inLanguage": ["sl", "en"],
+        "description": "Osebni portfolio študenta računalništva (UL FRI) Domna Skomine s študijami primerov, tehničnimi znanji in možnostjo sodelovanja prek študentske napotnice.",
+        "inLanguage": "sl",
         "publisher": {
           "@id": "https://skomina.si/#person"
         }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://portfolio.skomina.si/#profilepage",
+        "url": "https://portfolio.skomina.si/",
+        "name": "Domen Skomina · Spletne strani, aplikacije in portfolio",
+        "description": "Domen Skomina (UL FRI) · Portfolio projektov: spletne strani, aplikacije, SEO/GEO. Nova Gorica in Ljubljana, sodelovanje prek študentske napotnice.",
+        "inLanguage": "sl",
+        "dateModified": "2026-12-17",
+        "isPartOf": {
+          "@id": "https://portfolio.skomina.si/#website"
+        },
+        "mainEntity": {
+          "@id": "https://skomina.si/#person"
+        },
+        "hasPart": [
+          {
+            "@id": "https://portfolio.skomina.si/#project-vina-skomina"
+          },
+          {
+            "@id": "https://portfolio.skomina.si/#project-skomina-hub"
+          }
+        ]
       },
       {
         "@type": "Person",
         "@id": "https://skomina.si/#person",
         "name": "Domen Skomina",
         "url": "https://skomina.si/",
+        "image": "https://skomina.si/og.png?v=20261214d",
         "email": "mailto:info@skomina.si",
         "jobTitle": "Študent računalništva (UL FRI)",
-        "description": "Domen Skomina, študent 2. letnika računalništva na UL FRI. Izdelava spletnih strani, spletnih trgovin, SEO/GEO optimizacija in sodelovanje prek študentske napotnice.",
+        "description": "Študent 2. letnika računalništva na UL FRI iz okolice Nove Gorice. Spletni razvoj, tehnični SEO/GEO in interaktivna grafika.",
         "affiliation": {
           "@type": "EducationalOrganization",
-          "name": "Univerza v Ljubljani, Fakulteta za računalništvo in informatiko (UL FRI)"
+          "name": "Univerza v Ljubljani, Fakulteta za računalništvo in informatiko (UL FRI)",
+          "url": "https://www.fri.uni-lj.si/"
         },
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Oševljek / Ljubljana",
+          "addressLocality": "Oševljek",
+          "addressRegion": "Goriška",
           "addressCountry": "SI"
         },
+        "knowsAbout": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "Java",
+          "SQL",
+          "PL/SQL",
+          "WebGL2",
+          "GLSL",
+          "SVG",
+          "Tehnični SEO",
+          "GEO optimizacija",
+          "Spletne aplikacije",
+          "Core Web Vitals",
+          "Linux",
+          "Docker",
+          "Cloudflare"
+        ],
         "sameAs": [
+          "https://skomina.si/",
           "https://github.com/Voixy25",
           "https://portfolio.skomina.si/"
         ]
@@ -86,13 +136,57 @@
         "@type": "CreativeWork",
         "@id": "https://portfolio.skomina.si/#project-skomina-hub",
         "name": "Moja osebna stran",
+        "alternateName": "Skomina Hub",
         "url": "https://skomina.si",
         "sameAs": "https://github.com/Voixy25/skomina-hub",
         "author": {
           "@id": "https://skomina.si/#person"
         },
         "inLanguage": ["sl", "en"],
-        "description": "Osebna spletna stran z interaktivno WebGL grafiko, strukturiranimi metapodatki ter slovenskim in angleškim vmesnikom."
+        "description": "Na svoji domači strani sem s stekleno prizmo ponazoril lom svetlobe. Obiskovalci s premikom kazalca spreminjajo pot svetlobnih žarkov."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://portfolio.skomina.si/#faq",
+        "url": "https://portfolio.skomina.si/#pogosta-vprasanja",
+        "inLanguage": "sl",
+        "isPartOf": {
+          "@id": "https://portfolio.skomina.si/#profilepage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kako poteka sodelovanje prek študentske napotnice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sem redni študent računalništva na UL FRI brez registriranega s.p. ali d.o.o., zato sodelovanje s podjetji in samostojnimi podjetniki poteka izključno prek študentske napotnice. Pred začetkom dela naročnik prek izbranega študentskega servisa naroči e-napotnico, na podlagi opravljenih ur pa študentski servis po zaključku izstavi obračun."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Katere vrste spletnih projektov razvijam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Razvijam hitre statične in predstavitvene spletne strani, spletne aplikacije po meri ter interaktivne vizualizacije z uporabo tehnologij HTML5, CSS3, JavaScript, TypeScript, Python, Java in WebGL2. Posebno pozornost namenjam tehnični SEO in GEO optimizaciji za iskalnike ter orodja umetne inteligence, dostopnosti in vrhunski hitrosti nalaganja strani."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kje delujem?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prihajam iz Oševljeka pri Novi Gorici na Goriškem, med študijskim letom pa sem v Ljubljani, kjer obiskujem Fakulteto za računalništvo in informatiko (UL FRI). Sodelujem tako v živo na Goriškem in v osrednji Sloveniji kot tudi na daljavo z ekipami in podjetji po vsej Sloveniji."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kaj vključuje priprava spletne strani in kje si lahko preberem več?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Priprava obsega načrtovanje strukture, oblikovanje in odzivno izvedbo kode, osnovno tehnično optimizacijo hitrosti ter ureditev metapodatkov za iskalnike. Več o celotnem poteku priprave preberite v vodiču o izdelavi spletnih strani na Goriškem, podrobnosti o vidnosti pa v članku o SEO in GEO optimizaciji za Google in AI na blogu skomina.si."
+            }
+          }
+        ]
       }
     ]
   }
@@ -111,6 +205,7 @@
         <a href="#projekti">Projekti</a>
         <a href="#znanja">Znanja</a>
         <a href="#o-meni">O meni</a>
+        <a href="#pogosta-vprasanja">Vprašanja</a>
       </nav>
       <div class="header-controls">
         <a class="btn btn-secondary" href="#kontakt" data-track-cta="header_cta">Kontakt <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -134,6 +229,7 @@
           <a class="mobile-nav-link" href="#projekti">Projekti</a>
           <a class="mobile-nav-link" href="#znanja">Znanja</a>
           <a class="mobile-nav-link" href="#o-meni">O meni</a>
+          <a class="mobile-nav-link" href="#pogosta-vprasanja">Pogosta vprašanja</a>
           <a class="mobile-nav-link" href="#kontakt">Kontakt</a>
         </nav>
       </div>
@@ -156,7 +252,7 @@
         <div class="art" aria-hidden="true">
           <div class="plot"></div>
           <canvas id="sculpture"></canvas>
-          <img width="1200" height="1200" src="media/trefoil.webp" alt="">
+          <img width="1200" height="1200" src="media/trefoil.webp" alt="" fetchpriority="high">
         </div>
       </div>
       <div class="hero-foot">
@@ -187,12 +283,12 @@
               </picture>
             </div>
             <div class="project-body">
-              <p class="project-meta">2026 · Leaflet · SVG · JavaScript</p>
+              <p class="project-meta">2026 · HTML5 / CSS3 · Vanilla JS · Leaflet · Blog + llms.txt · SL / EN / IT · Schema.org</p>
               <h3 class="project-title">Vina Skomina</h3>
               <p>Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.</p>
               <div class="project-actions">
                 <a class="btn btn-secondary btn-sm" href="https://vina.skomina.si" target="_blank" rel="noopener noreferrer" data-track-project="vina-skomina" aria-label="Ogled projekta Vina Skomina">
-                  Ogled projekta <span aria-hidden="true">↗</span>
+                  Ogled Vina Skomina <span aria-hidden="true">↗</span>
                 </a>
                 <button type="button" class="btn btn-ghost btn-sm" data-project-modal="vina-skomina" aria-label="Več o projektu Vina Skomina">Več o projektu</button>
               </div>
@@ -210,12 +306,12 @@
               </picture>
             </div>
             <div class="project-body">
-              <p class="project-meta">2026 · WebGL2 · GLSL · Canvas</p>
+              <p class="project-meta">2026 · WebGL2 · GLSL Shaders · 2D Optics · SL / EN · ES moduli</p>
               <h3 class="project-title">Moja osebna stran</h3>
               <p>Na svoji domači strani sem s stekleno prizmo ponazoril lom svetlobe. Obiskovalci s premikom kazalca spreminjajo pot svetlobnih žarkov.</p>
               <div class="project-actions">
                 <a class="btn btn-secondary btn-sm" href="https://skomina.si" target="_blank" rel="noopener noreferrer" data-track-project="skomina-hub" aria-label="Ogled projekta Moja osebna stran">
-                  Ogled projekta <span aria-hidden="true">↗</span>
+                  Ogled skomina.si <span aria-hidden="true">↗</span>
                 </a>
                 <button type="button" class="btn btn-ghost btn-sm" data-project-modal="skomina-hub" aria-label="Več o projektu Moja osebna stran">Več o projektu</button>
               </div>
@@ -224,10 +320,109 @@
           </div>
           <div class="carousel-controls" hidden>
             <button type="button" class="carousel-btn" data-carousel-prev aria-label="Prejšnji projekt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-            <p class="carousel-count" aria-live="polite"><span data-carousel-current>01</span> / <span data-carousel-total>02</span></p>
+            <p class="carousel-count" aria-live="polite" aria-atomic="true"><span data-carousel-current>01</span> / <span data-carousel-total>02</span></p>
             <button type="button" class="carousel-btn" data-carousel-next aria-label="Naslednji projekt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
         </div>
+        <section class="case-studies" aria-labelledby="case-studies-heading">
+          <h3 id="case-studies-heading" class="case-studies-heading">Študije primerov</h3>
+          <div class="accordion-list">
+            <details class="accordion-item" id="studija-vina-skomina">
+              <summary class="accordion-summary">
+                <span>
+                  <strong>Vina Skomina</strong>
+                  <span class="accordion-meta">vina.skomina.si · SL / EN / IT · Leaflet · Schema.org</span>
+                </span>
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </summary>
+              <div class="accordion-body">
+                <ul class="tech-list" aria-label="Tehnologije projekta Vina Skomina">
+                  <li>HTML5 / CSS3</li>
+                  <li>Vanilla JS</li>
+                  <li>Leaflet</li>
+                  <li>Blog + llms.txt</li>
+                  <li>SL / EN / IT</li>
+                  <li>Schema.org</li>
+                </ul>
+                <div class="case-grid">
+                  <section class="case-block">
+                    <h4>Izziv</h4>
+                    <p>Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Rešitev</h4>
+                    <p>Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Rezultat</h4>
+                    <p>Lahka statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije brez zalednega strežnika.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Ključni sklopi</h4>
+                    <ul class="case-deliverables">
+                      <li>Oblika v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi</li>
+                      <li>Strukturirani podatki (Winery, Offer, FAQPage), blog in llms.txt</li>
+                      <li>Koledar ter obrazec za povpraševanja glede degustacij z e-poštnim nadomestilom</li>
+                      <li>Lokalno gostovane pisave in zemljevid Leaflet, ki se naloži šele na klik</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="case-links">
+                  <a class="text-link" href="https://vina.skomina.si" target="_blank" rel="noopener noreferrer">Obišči stran Vina Skomina <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  <a class="text-link" href="https://skomina.si/blog/prenova-spletne-strani-vina-skomina/">Študija prenove Vina Skomina na blogu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  <a class="text-link" href="https://github.com/Voixy25/VinaSkomina" target="_blank" rel="noopener noreferrer">Koda Vina Skomina na GitHubu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+              </div>
+            </details>
+
+            <details class="accordion-item" id="studija-skomina-hub">
+              <summary class="accordion-summary">
+                <span>
+                  <strong>Moja osebna stran (Skomina Hub)</strong>
+                  <span class="accordion-meta">skomina.si · WebGL2 · GLSL Shaders · 2D Optics</span>
+                </span>
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </summary>
+              <div class="accordion-body">
+                <ul class="tech-list" aria-label="Tehnologije projekta Moja osebna stran">
+                  <li>WebGL2</li>
+                  <li>GLSL Shaders</li>
+                  <li>2D Optics</li>
+                  <li>SL / EN</li>
+                  <li>ES moduli</li>
+                </ul>
+                <div class="case-grid">
+                  <section class="case-block">
+                    <h4>Izziv</h4>
+                    <p>Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Rešitev</h4>
+                    <p>Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Rezultat</h4>
+                    <p>Odzivna 3D optična izkušnja brez zunanjih JS odvisnosti, ki podpira upravljanje s kazalcem ali sledilno ploščico.</p>
+                  </section>
+                  <section class="case-block">
+                    <h4>Ključni sklopi</h4>
+                    <ul class="case-deliverables">
+                      <li>Dvostopenjski WebGL2 / GLSL in Canvas 2D cevovod brez zunanjih JS knjižnic</li>
+                      <li>2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo</li>
+                      <li>Samodejni preklop na 2D platno in premor animacije izven zaslona</li>
+                      <li>Dvojezični SL/EN vmesnik</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="case-links">
+                  <a class="text-link" href="https://skomina.si" target="_blank" rel="noopener noreferrer">Obišči spletno središče skomina.si <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  <a class="text-link" href="https://skomina.si/blog/trolist-webgl/">Članek o WebGL2 grafiki in 3D vozlu na blogu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                  <a class="text-link" href="https://github.com/Voixy25/skomina-hub" target="_blank" rel="noopener noreferrer">Koda Skomina Hub na GitHubu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -244,7 +439,7 @@
           <h3>Grafika, dizajn in UX</h3><p>WebGL, GLSL, SVG, grafično oblikovanje — združevanje matematike in estetike</p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
         </a>
         <a href="#kontakt" data-prefill-service="SEO / GEO in AI" aria-label="Kontakt za področje SEO, GEO in delo z AI">
-          <h3>SEO, GEO in delo z AI</h3><p>Tehnični SEO, GEO za AI iskalnike, analiza virov in pohitritev razvoja z modeli AI</p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          <h3>SEO, GEO in delo z AI</h3><p>Tehnični SEO, Core Web Vitals, GEO za AI iskalnike, analiza virov in pohitritev razvoja z modeli AI</p><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
         </a>
       </div>
     </section>
@@ -260,8 +455,53 @@
         </div>
         <div class="bio-actions">
           <a class="btn btn-primary" href="#kontakt" data-track-cta="about_contact">Pišite mi</a>
-          <a class="text-link" href="https://skomina.si">skomina.si <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="text-link" href="https://skomina.si">Osebna stran skomina.si <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
+      </div>
+    </section>
+
+    <section id="pogosta-vprasanja" class="section container split">
+      <h2>Pogosta vprašanja</h2>
+      <div class="faq-list accordion-list">
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span>Kako poteka sodelovanje prek študentske napotnice?</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Sem redni študent računalništva na UL FRI brez registriranega s.p. ali d.o.o., zato sodelovanje s podjetji in samostojnimi podjetniki poteka izključno prek študentske napotnice. Pred začetkom dela naročnik prek izbranega študentskega servisa naroči e-napotnico, na podlagi opravljenih ur pa študentski servis po zaključku izstavi obračun.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span>Katere vrste spletnih projektov razvijam?</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Razvijam hitre statične in predstavitvene spletne strani, spletne aplikacije po meri ter interaktivne vizualizacije z uporabo tehnologij HTML5, CSS3, JavaScript, TypeScript, Python, Java in WebGL2. Posebno pozornost namenjam tehnični SEO in GEO optimizaciji za iskalnike ter orodja umetne inteligence, dostopnosti in vrhunski hitrosti nalaganja strani.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span>Kje delujem?</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Prihajam iz Oševljeka pri Novi Gorici na Goriškem, med študijskim letom pa sem v Ljubljani, kjer obiskujem Fakulteto za računalništvo in informatiko (UL FRI). Sodelujem tako v živo na Goriškem in v osrednji Sloveniji kot tudi na daljavo z ekipami in podjetji po vsej Sloveniji.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span>Kaj vključuje priprava spletne strani in kje si lahko preberem več?</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </summary>
+          <div class="accordion-body">
+            <p>Priprava obsega načrtovanje strukture, oblikovanje in odzivno izvedbo kode, osnovno tehnično optimizacijo hitrosti ter ureditev metapodatkov za iskalnike. Več o celotnem poteku priprave preberite v <a href="https://skomina.si/blog/izdelava-spletnih-strani-nova-gorica/">vodiču o izdelavi spletnih strani na Goriškem</a>, podrobnosti o vidnosti pa v <a href="https://skomina.si/blog/digitalni-marketing-seo-geo-google-ai/">članku o SEO in GEO optimizaciji za Google in AI</a>.</p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -339,7 +579,7 @@
   <footer class="container footer-inner">
     <a class="brand" href="#top" aria-label="Na vrh"><img src="media/monogram.svg" width="60" height="36" alt="Domen Skomina"></a>
     <span>© 2026 Domen Skomina</span>
-    <a href="https://skomina.si/blog/">Blog</a>
+    <a href="https://skomina.si/blog/">Blog in članki</a>
     <button type="button" data-open-privacy>Politika zasebnosti</button>
     <a class="to-top" href="#top">Na vrh <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
   </footer>
@@ -437,9 +677,9 @@
   </dialog>
 
   <script src="js/analytics.js?v=20261120" defer></script>
-  <script src="js/ui.js?v=20261216a" defer></script>
+  <script src="js/ui.js?v=20261217a" defer></script>
   <script src="js/tilt.js?v=20261216a" defer></script>
-  <script src="js/carousel.js?v=20261216a" defer></script>
+  <script src="js/carousel.js?v=20261217a" defer></script>
   <script src="js/sculpture.js?v=20261216a" defer></script>
 </body>
 </html>

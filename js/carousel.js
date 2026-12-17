@@ -61,12 +61,14 @@
         // Depth counts forward from the active card and wraps around.
         var depth = (i - active + total) % total;
         var isActive = depth === 0;
+        var body = card.querySelector('.project-body');
         card.style.setProperty('--depth', String(Math.min(depth, MAX_DEPTH)));
         card.style.zIndex = String(total - depth);
         card.classList.toggle('is-active', isActive);
         card.setAttribute('aria-roledescription', 'slide');
         card.setAttribute('aria-label', (i + 1) + ' od ' + total);
-        card.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        card.removeAttribute('aria-hidden');
+        if (body) body.setAttribute('aria-hidden', isActive ? 'false' : 'true');
         setFocusable(card, isActive);
       });
 

@@ -17,12 +17,14 @@
       id: 'vina-skomina',
       title: 'Vina Skomina',
       kicker: 'VINARSTVO',
+      year: '2026',
       domain: 'vina.skomina.si',
       url: 'https://vina.skomina.si',
       github: 'https://github.com/Voixy25/VinaSkomina',
       image: 'media/vina.jpg?v=20261216a',
       imageWebp: 'media/vina.webp?v=20261216a',
       imageAlt: 'Predogled konceptne spletne strani Vina Skomina z zemljevidom vinogradov in degustacijami',
+      summary: 'Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.',
       tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'Blog + llms.txt', 'SL / EN / IT', 'Schema.org'],
       challenge: 'Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.',
       solution: 'Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.',
@@ -38,12 +40,14 @@
       id: 'skomina-hub',
       title: 'Moja osebna stran',
       kicker: 'OSEBNA STRAN',
+      year: '2026',
       domain: 'skomina.si',
       url: 'https://skomina.si',
       github: 'https://github.com/Voixy25/skomina-hub',
       image: 'media/hub.jpg?v=20261214d',
       imageWebp: 'media/hub.webp?v=20261214d',
       imageAlt: 'Predogled spletnega središča skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
+      summary: 'Na svoji domači strani sem s stekleno prizmo ponazoril lom svetlobe. Obiskovalci s premikom kazalca spreminjajo pot svetlobnih žarkov.',
       tech: ['WebGL2', 'GLSL Shaders', '2D Optics', 'SL / EN', 'ES moduli'],
       challenge: 'Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.',
       solution: 'Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.',
@@ -196,7 +200,8 @@
       id: id,
       title: raw.title || raw.name || existing.title || id,
       kicker: String(rawKicker),
-      summary: raw.summary || raw.description || '',
+      year: raw.year || existing.year || '2026',
+      summary: raw.summary || raw.description || existing.summary || '',
       domain: raw.domain || existing.domain || '',
       url: raw.url || raw.liveUrl || existing.url || '#',
       github: raw.github || raw.repo || raw.repoUrl || raw.githubUrl || existing.github || '',
@@ -253,6 +258,14 @@
     var body = document.createElement('div');
     body.className = 'project-body';
 
+    var metaText = [project.year].concat(project.tech || []).filter(Boolean).join(' · ');
+    if (metaText) {
+      var meta = document.createElement('p');
+      meta.className = 'project-meta';
+      meta.textContent = metaText;
+      body.appendChild(meta);
+    }
+
     var title = document.createElement('h3');
     title.className = 'project-title';
     title.textContent = project.title;
@@ -269,7 +282,7 @@
     liveLink.target = '_blank';
     liveLink.rel = 'noopener noreferrer';
     liveLink.setAttribute('data-track-project', project.id);
-    liveLink.textContent = 'Ogled projekta ';
+    liveLink.textContent = 'Ogled ' + (project.domain || project.title) + ' ';
     var arrow = document.createElement('span');
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '↗';
@@ -296,9 +309,18 @@
   }
 
   function syncExistingCardMedia(card, project) {
+    var metaEl = card.querySelector('.project-meta');
+    var metaText = [project.year].concat(project.tech || []).filter(Boolean).join(' · ');
+    if (metaEl && metaText && metaEl.textContent !== metaText) {
+      metaEl.textContent = metaText;
+    }
     var titleEl = card.querySelector('.project-title');
     if (titleEl && project.title && titleEl.textContent !== project.title) {
       titleEl.textContent = project.title;
+    }
+    var summaryEl = card.querySelector('.project-title + p');
+    if (summaryEl && project.summary && summaryEl.textContent !== project.summary) {
+      summaryEl.textContent = project.summary;
     }
     var img = card.querySelector('.project-thumb img');
     var source = card.querySelector('.project-thumb source[type="image/webp"]');
@@ -309,12 +331,19 @@
       img.classList.remove('is-fallback');
       img.setAttribute('src', project.image);
     }
+    if (img && project.imageAlt && img.getAttribute('alt') !== project.imageAlt) {
+      img.setAttribute('alt', project.imageAlt);
+    }
+    var liveLink = card.querySelector('.project-actions a[data-track-project]');
+    if (liveLink && project.url && liveLink.getAttribute('href') !== project.url) {
+      liveLink.setAttribute('href', project.url);
+    }
   }
 
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261216a', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261217a', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -354,6 +383,7 @@
   var STEP_SECTIONS = [
     ['znanja', 'Znanja'],
     ['o-meni', 'O meni'],
+    ['pogosta-vprasanja', 'Pogosta vprašanja'],
     ['kontakt', 'Kontakt']
   ];
   var STEP_MIN_ADVANCE = 8;
@@ -466,6 +496,7 @@
     }
     window.addEventListener('resize', relayout);
     window.addEventListener('load', relayout);
+    document.addEventListener('toggle', scheduleStepUpdate, true);
     syncFooterHeight();
     update();
   }
@@ -619,6 +650,12 @@
       if (liveEl) {
         liveEl.href = project.url || '#';
         liveEl.setAttribute('data-track-project', project.id);
+        liveEl.setAttribute('aria-label', 'Obišči spletno stran ' + project.title);
+        liveEl.textContent = 'Obišči ' + (project.domain || project.title) + ' ';
+        var liveArrow = document.createElement('span');
+        liveArrow.setAttribute('aria-hidden', 'true');
+        liveArrow.textContent = '↗';
+        liveEl.appendChild(liveArrow);
       }
 
       if (githubEl) {
@@ -737,6 +774,7 @@
   var turnstileWidgetId = null;
   var turnstileToken = '';
   var turnstileLoadFailed = false;
+  var turnstileInitiated = false;
 
   function resetTurnstile() {
     turnstileToken = '';
@@ -783,9 +821,13 @@
     }
 
     if (window.turnstile && typeof window.turnstile.render === 'function') {
+      turnstileInitiated = true;
       renderWidget();
       return;
     }
+
+    if (turnstileInitiated) return;
+    turnstileInitiated = true;
 
     var script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -796,6 +838,48 @@
       turnstileLoadFailed = true;
     });
     document.head.appendChild(script);
+  }
+
+  function initLazyTurnstile() {
+    var slot = document.getElementById('turnstile-widget');
+    if (!slot) return;
+    var sitekey = (slot.getAttribute('data-turnstile-sitekey') || '').trim();
+    if (!sitekey) return;
+
+    var kontakt = document.getElementById('kontakt');
+    var form = document.getElementById('contact-form');
+    var observer = null;
+
+    function triggerLoad() {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (form) {
+        form.removeEventListener('focusin', triggerLoad);
+        form.removeEventListener('pointerdown', triggerLoad);
+      }
+      initTurnstileIfConfigured();
+    }
+
+    if (form) {
+      form.addEventListener('focusin', triggerLoad, { once: true });
+      form.addEventListener('pointerdown', triggerLoad, { once: true });
+    }
+
+    if (kontakt && typeof window.IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            triggerLoad();
+            break;
+          }
+        }
+      }, { rootMargin: '200px' });
+      observer.observe(kontakt);
+    } else {
+      triggerLoad();
+    }
   }
 
   function initContactForm() {
@@ -952,6 +1036,9 @@
 
       var turnstileKey = turnstileSlot ? (turnstileSlot.getAttribute('data-turnstile-sitekey') || '').trim() : '';
       if (turnstileKey) {
+        if (!turnstileInitiated) {
+          initTurnstileIfConfigured();
+        }
         if (turnstileLoadFailed) {
           showFallbackError(nameVal, emailVal, typeVal, msgVal);
           return;
@@ -1029,7 +1116,7 @@
     initModals();
     initSectionStepper();
     initInteractions();
-    initTurnstileIfConfigured();
+    initLazyTurnstile();
     initContactForm();
     loadProjectsJson();
   }
