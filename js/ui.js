@@ -1,5 +1,5 @@
 /*
- * DSSS — interactive UI controller.
+ * DSSS: interactive UI controller.
  * Handles mobile drawer, 3D motion preferences, project presentation & JSON sync,
  * case-study & privacy dialogs, service pre-fill, email copy,
  * and AJAX contact form with anti-spam.
@@ -16,7 +16,7 @@
     'vina-skomina': {
       id: 'vina-skomina',
       title: 'Vina Skomina',
-      kicker: 'VINARSTVO',
+      kicker: 'Vinarstvo',
       year: '2026',
       domain: 'vina.skomina.si',
       url: 'https://vina.skomina.si',
@@ -26,37 +26,37 @@
       imageAlt: 'Predogled konceptne spletne strani Vina Skomina z zemljevidom vinogradov in degustacijami',
       summary: 'Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.',
       tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'Blog + llms.txt', 'SL / EN / IT', 'Schema.org'],
-      challenge: 'Konceptna predstavitev družinske tradicije pridelave vina je potrebovala pregledno trojezično stran s prikazom vinogradov in enostavnim povpraševanjem brez zapletenih rezervacijskih sistemov ali težkih večstranskih predlog.',
-      solution: 'Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjena etiketa z obema obiskoma, ceno, trajanjem in velikostjo skupine. Lahek statični splet brez ogrodij ima ločene SL / EN / IT strani s hreflang, lokalno gostovane pisave, zemljevid Leaflet, ki se naloži šele na klik, in koledar za povpraševanja z e-poštnim nadomestilom.',
-      result: 'Lahka statična stran z WebP slikami, strukturiranimi podatki (Winery, Offer, FAQPage), blogom in datoteko llms.txt za iskalnike in orodja umetne inteligence ter neposrednim povpraševanjem za degustacije brez zalednega strežnika.',
+      challenge: 'Družinska vinska tradicija je potrebovala pregledno konceptno stran v treh jezikih z zemljevidom vinogradov in preprostim obrazcem za povpraševanje, brez zapletenih rezervacijskih sistemov ali težkih predlog.',
+      solution: 'Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjen z opisom obeh obiskov, trajanjem in velikostjo skupine. Zgrajena je brez ogrodij z ločenimi SL, EN in IT stranmi (hreflang), lokalnimi pisavami, zemljevidom Leaflet na klik in koledarjem povpraševanj z e-poštnim nadomestilom.',
+      result: 'Hitra statična stran z WebP slikami, strukturiranimi podatki Schema.org (Winery, FAQPage), blogom in datoteko llms.txt. Obiskovalci pošljejo povpraševanje za degustacijo neposredno brez zalednega strežnika.',
       deliverables: [
-        'Oblika v slogu vinske etikete in trojezična izvedba (SL / EN / IT) s hreflang stranmi',
-        'Strukturirani podatki (Winery, Offer, FAQPage), blog in llms.txt',
-        'Koledar ter obrazec za povpraševanja glede degustacij z e-poštnim nadomestilom',
-        'Lokalno gostovane pisave in zemljevid Leaflet, ki se naloži šele na klik'
+        'Oblika vinske etikete in ločene SL / EN / IT strani s hreflang',
+        'Strukturirani podatki (Winery, FAQPage), blog in llms.txt',
+        'Koledar in obrazec za povpraševanja za degustacije z e-poštnim nadomestilom',
+        'Lokalne pisave in zemljevid Leaflet, ki se naloži ob kliku'
       ]
     },
     'skomina-hub': {
       id: 'skomina-hub',
       title: 'Moja osebna stran',
-      kicker: 'OSEBNA STRAN',
+      kicker: 'Osebna stran',
       year: '2026',
       domain: 'skomina.si',
       url: 'https://skomina.si',
       github: 'https://github.com/Voixy25/skomina-hub',
       image: 'media/hub.jpg?v=20261214d',
       imageWebp: 'media/hub.webp?v=20261214d',
-      imageAlt: 'Predogled spletnega središča skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
+      imageAlt: 'Predogled osebne spletne strani skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
       summary: 'Na svoji domači strani sem s stekleno prizmo ponazoril lom svetlobe. Obiskovalci s premikom kazalca spreminjajo pot svetlobnih žarkov.',
       tech: ['WebGL2', 'GLSL Shaders', '2D Optics', 'SL / EN', 'ES moduli'],
-      challenge: 'Ustvariti prepoznavno osebno spletno vozlišče z realističnim lomom svetlobe skozi 3D prizmo, ki deluje gladko tudi na brskalnikih z različnimi grafičnimi omejitvami in brez težkih 3D paketov.',
-      solution: 'Dvostopenjski grafični cevovod v čistih ES modulih, večinoma prenesen iz odprtokodnega vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme, opremljen s samodejnim preklopom na 2D platno, premorom animacije izven zaslona in dvojezičnim SL/EN vmesnikom.',
-      result: 'Odzivna 3D optična izkušnja brez zunanjih JS odvisnosti, ki podpira upravljanje s kazalcem ali sledilno ploščico.',
+      challenge: 'Pripraviti osebno spletno stran z realističnim lomom svetlobe skozi 3D prizmo, ki teče gladko brez težkih 3D knjižnic in dela tudi v brskalnikih brez podpore za WebGL2.',
+      solution: 'Grafiko poganjata dva sklopa v čistih ES modulih, v osnovi povzeta po odprtokodni kodi vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme. Če WebGL2 ni na voljo, stran samodejno preklopi na Canvas 2D, animacija se ustavi izven zaslona, vmesnik pa je v slovenščini in angleščini.',
+      result: 'Stran nima zunanjih JS odvisnosti, pot žarkov pa obiskovalci upravljajo s kazalcem ali sledilno ploščico.',
       deliverables: [
-        'Dvostopenjski WebGL2 / GLSL in Canvas 2D cevovod brez zunanjih JS knjižnic',
+        'Izris z WebGL2 / GLSL in rezervnim Canvas 2D brez zunanjih JS knjižnic',
         '2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo',
-        'Samodejni preklop na 2D platno in premor animacije izven zaslona',
-        'Dvojezični SL/EN vmesnik'
+        'Samodejni preklop na Canvas 2D in ustavitev animacije izven zaslona',
+        'Slovenski in angleški vmesnik (SL / EN)'
       ]
     }
   };
@@ -343,7 +343,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261217a', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261217b', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -497,6 +497,9 @@
     window.addEventListener('resize', relayout);
     window.addEventListener('load', relayout);
     document.addEventListener('toggle', scheduleStepUpdate, true);
+    document.addEventListener('transitionend', function (e) {
+      if (e.propertyName === 'block-size') scheduleStepUpdate();
+    }, true);
     syncFooterHeight();
     update();
   }
@@ -650,8 +653,8 @@
       if (liveEl) {
         liveEl.href = project.url || '#';
         liveEl.setAttribute('data-track-project', project.id);
-        liveEl.setAttribute('aria-label', 'Obišči spletno stran ' + project.title);
-        liveEl.textContent = 'Obišči ' + (project.domain || project.title) + ' ';
+        liveEl.setAttribute('aria-label', 'Obiščite spletno stran ' + project.title);
+        liveEl.textContent = 'Obiščite ' + (project.domain || project.title) + ' ';
         var liveArrow = document.createElement('span');
         liveArrow.setAttribute('aria-hidden', 'true');
         liveArrow.textContent = '↗';
@@ -946,7 +949,7 @@
       statusEl.className = 'form-status is-error';
       statusEl.textContent = 'Pošiljanje preko obrazca trenutno ni uspelo. Sporočilo lahko takoj pošljete neposredno na ';
 
-      var subject = encodeURIComponent('Sporočilo s portfolia — ' + (typeVal || 'Sodelovanje'));
+      var subject = encodeURIComponent('Sporočilo s portfolia: ' + (typeVal || 'Sodelovanje'));
       var body = encodeURIComponent(
         'Ime: ' + nameVal + '\n' +
         'E-pošta: ' + emailVal + '\n' +
@@ -1030,7 +1033,7 @@
         email: emailVal,
         project_type: typeVal,
         message: msgVal,
-        _subject: 'Novo sporočilo s portfolia — ' + typeVal,
+        _subject: 'Novo sporočilo s portfolia: ' + typeVal,
         _template: 'table'
       };
 
@@ -1054,7 +1057,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Pošiljam sporočilo ...';
+        submitBtn.textContent = 'Pošiljam sporočilo …';
       }
 
       fetch(FORMSUBMIT_ENDPOINT, {
@@ -1075,7 +1078,7 @@
           }
           form.reset();
           track('form_submit', { status: 'success', project_type: typeVal });
-          showSuccess('Hvala za sporočilo! Odgovorim odzivno in neposredno na vaš e-naslov.');
+          showSuccess('Hvala za sporočilo! Odgovorim vam neposredno na vaš e-naslov.');
         })
         .catch(function () {
           track('form_submit', { status: 'error', project_type: typeVal });
@@ -1087,7 +1090,7 @@
           }
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Pošlji sporočilo';
+            submitBtn.textContent = 'Pošljite sporočilo';
           }
         });
     });

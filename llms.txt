@@ -1,12 +1,12 @@
 # Domen Skomina · Osebni portfolio
 
-> Osebni razvojni portfolio Domna Skomine, študenta 2. letnika računalništva in informatike (VSŠ) na UL FRI. Predstavitev izbranih spletnih projektov, tehničnih znanj ter možnosti sodelovanja s podjetji in samostojnimi podjetniki izključno prek študentske napotnice.
+> Portfolio Domna Skomine, študenta 2. letnika računalništva (VSŠ) na UL FRI. Izbrani spletni projekti, znanja in sodelovanje prek študentske napotnice.
 
 ## O avtorju in sodelovanju
 
 - **Status:** Redni študent računalništva (UL FRI), brez registriranega s.p. ali d.o.o.
-- **Oblika sodelovanja:** Izključno prek študentske napotnice za podjetja in s.p.-je (na podlagi vnaprej naročene e-napotnice prek študentskega servisa).
-- **Področja delovanja:** Oševljek / Nova Gorica (Goriška), Ljubljana v času študija ter sodelovanje na daljavo po Sloveniji.
+- **Oblika sodelovanja:** Prek študentske napotnice za podjetja in s.p.-je (na podlagi vnaprej naročene e-napotnice prek študentskega servisa).
+- **Področja delovanja:** Goriška (Oševljek / Nova Gorica), Ljubljana med študijem ter na daljavo po Sloveniji.
 - **Izkušnje:** Praksa pri Slovenskih železnicah v Novi Gorici (razporejanje turnusov) in izmenjava Erasmus+ pri Carlos Criado v Córdobi v Španiji (strojna oprema, Linux, nginx, HTML/CSS).
 - **Kontakt:** [info@skomina.si](mailto:info@skomina.si) · [Kontaktni obrazec](https://portfolio.skomina.si/#kontakt)
 
@@ -15,29 +15,28 @@
 ### Vina Skomina
 - **Spletna stran:** [https://vina.skomina.si](https://vina.skomina.si)
 - **Izvorna koda:** [https://github.com/Voixy25/VinaSkomina](https://github.com/Voixy25/VinaSkomina)
-- **Opis:** Konceptna trojezična (SL / EN / IT) statična spletna stran za družinsko tradicijo pridelave vina in vinske degustacije.
-- **Arhitektura:** Čisti HTML5, CSS3 in Vanilla JS brez ogrodij, oblikovanje v slogu vinske etikete, ločene jezikovne različice s `hreflang`, lokalno gostovane pisave, WebP slike, zemljevid vinogradov Leaflet z nalaganjem na zahtevo (ob kliku), koledar povpraševanj z e-poštnim nadomestilom ter tehnična SEO/GEO optimizacija (Schema.org, blog, `llms.txt`).
+- **Opis:** Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.
+- **Arhitektura:** HTML5, CSS3 in Vanilla JS brez ogrodij. Oblika vinske etikete, ločene SL / EN / IT strani s hreflang, lokalne pisave, WebP slike, zemljevid Leaflet na klik, koledar povpraševanj z e-poštnim nadomestilom, Schema.org, blog in `llms.txt`.
 
 ### Moja osebna stran (Skomina Hub)
 - **Spletna stran:** [https://skomina.si](https://skomina.si)
 - **Izvorna koda:** [https://github.com/Voixy25/skomina-hub](https://github.com/Voixy25/skomina-hub)
-- **Opis:** Osebno spletno vozlišče z interaktivno 3D stekleno prizmo in simulacijo loma svetlobe v realnem času.
-- **Arhitektura:** Dvostopenjski grafični cevovod v čistih ES modulih brez zunanjih JS odvisnosti — 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2/GLSL senčilnik prizme s samodejnim preklopom na Canvas 2D, premorom animacije izven zaslona ter dvojezičnim SL/EN vmesnikom.
+- **Opis:** Osebna stran z interaktivno 3D stekleno prizmo in simulacijo loma svetlobe v realnem času.
+- **Arhitektura:** Čisti ES moduli brez zunanjih JS knjižnic: 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2/GLSL senčilnik prizme. Vključuje samodejni preklop na Canvas 2D, ustavitev animacije izven zaslona ter slovenski in angleški vmesnik (SL / EN).
 
 ## Tehnična znanja
 
-- **Spletni razvoj:** HTML5, CSS3, JavaScript, TypeScript, Python, odzivne statične strani in spletne aplikacije po meri.
+- **Spletni razvoj:** HTML5, CSS3, JavaScript, TypeScript, Python, izdelava in prenova spletnih strani, trgovin in spletnih aplikacij.
 - **Zaledni sistemi in infrastruktura:** Java, SQL, PL/SQL, Linux, Docker, Cloudflare.
 - **Računalniška grafika in oblikovanje:** WebGL2, GLSL senčilniki, Canvas 2D, SVG, UI/UX oblikovanje.
-- **SEO, GEO in delo z AI:** Tehnični SEO, strukturirani podatki Schema.org, optimizacija Core Web Vitals, GEO za iskalnike z umetno inteligenco (`llms.txt`, semantični HTML).
+- **SEO, GEO in delo z AI:** Tehnični SEO, strukturirani podatki Schema.org, Core Web Vitals, GEO za AI iskalnike (`llms.txt`, semantični HTML).
 
 ## Povezave in članki
 
-- [Osebni portfolio Domna Skomine](https://portfolio.skomina.si/): Glavna predstavitev projektov, znanj, pogostih vprašanj in kontakta.
-- [Spletno središče skomina.si](https://skomina.si/): Osebna spletna stran z interaktivno optiko in povezavami.
-- [Blog na skomina.si](https://skomina.si/blog/): Strokovni zapisi o spletnem razvoju, grafiki in tehnični optimizaciji.
+- [Osebni portfolio Domna Skomine](https://portfolio.skomina.si/): Predstavitev projektov, znanj, pogostih vprašanj in kontakta.
+- [Osebna stran skomina.si](https://skomina.si/): Domača stran z interaktivno optiko in povezavami.
+- [Blog na skomina.si](https://skomina.si/blog/): Zapisi o spletnem razvoju, grafiki in tehnični optimizaciji.
 - [Študija prenove spletne strani Vina Skomina](https://skomina.si/blog/prenova-spletne-strani-vina-skomina/): Arhitektura, oblikovanje in optimizacija projekta Vina Skomina.
-- [Vodič: Izdelava spletnih strani Nova Gorica](https://skomina.si/blog/izdelava-spletnih-strani-nova-gorica/): Kaj vključuje priprava kakovostne spletne strani in pristop k razvoju na Goriškem.
-- [Digitalni marketing, SEO in GEO za Google in AI](https://skomina.si/blog/digitalni-marketing-seo-geo-google-ai/): Tehnična priprava vsebin in metapodatkov za klasične ter AI iskalnike.
-- [Trolist v WebGL2](https://skomina.si/blog/trolist-webgl/): Matematično ozadje in izvedba interaktivnega 3D vozla v GLSL brez knjižnic.
+- [Vodič: Izdelava spletnih strani Nova Gorica](https://skomina.si/blog/izdelava-spletnih-strani-nova-gorica/): Potek priprave spletne strani in pristop k razvoju na Goriškem.
+- [Digitalni marketing, SEO in GEO za Google in AI](https://skomina.si/blog/digitalni-marketing-seo-geo-google-ai/): Priprava vsebin in metapodatkov za klasične in AI iskalnike.
 - [GitHub profil (@Voixy25)](https://github.com/Voixy25): Odprtokodni projekti in repozitoriji.
