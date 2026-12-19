@@ -1,42 +1,40 @@
-# Domen Skomina · Osebni portfolio
+# Domen Skomina · Portfolio
 
-> Portfolio Domna Skomine, študenta 2. letnika računalništva (VSŠ) na UL FRI. Izbrani spletni projekti, znanja in sodelovanje prek študentske napotnice.
+> Za manjša podjetja po Sloveniji izdelujem spletne strani, trgovine in aplikacije. Z umetno inteligenco lahko avtomatiziram tudi delo s povpraševanji.
 
-## O avtorju in sodelovanju
+## O meni
 
-- **Status:** Redni študent računalništva (UL FRI), brez registriranega s.p. ali d.o.o.
-- **Oblika sodelovanja:** Prek študentske napotnice za podjetja in s.p.-je (na podlagi vnaprej naročene e-napotnice prek študentskega servisa).
-- **Področja delovanja:** Goriška (Oševljek / Nova Gorica), Ljubljana med študijem ter na daljavo po Sloveniji.
-- **Izkušnje:** Praksa pri Slovenskih železnicah v Novi Gorici (razporejanje turnusov) in izmenjava Erasmus+ pri Carlos Criado v Córdobi v Španiji (strojna oprema, Linux, nginx, HTML/CSS).
-- **Kontakt:** [info@skomina.si](mailto:info@skomina.si) · [Kontaktni obrazec](https://portfolio.skomina.si/#kontakt)
+Na UL FRI študiram računalništvo. Na praksi pri Slovenskih železnicah sem pomagal pri razporejanju turnusov. Na izmenjavi Erasmus+ v Córdobi sem v podjetju Carlos Criado preizkušal strojno opremo in delal s strežnikom Linux.
+
+S podjetji in samostojnimi podjetniki sodelujem prek študentske napotnice. Pišete mi lahko na [info@skomina.si](mailto:info@skomina.si) ali prek [kontaktnega obrazca](https://portfolio.skomina.si/#kontakt).
 
 ## Izbrani projekti
 
-### Vina Skomina
-- **Spletna stran:** [https://vina.skomina.si](https://vina.skomina.si)
-- **Izvorna koda:** [https://github.com/Voixy25/VinaSkomina](https://github.com/Voixy25/VinaSkomina)
-- **Opis:** Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.
-- **Arhitektura:** HTML5, CSS3 in Vanilla JS brez ogrodij. Oblika vinske etikete, ločene SL / EN / IT strani s hreflang, lokalne pisave, WebP slike, zemljevid Leaflet na klik, koledar povpraševanj z e-poštnim nadomestilom, Schema.org, blog in `llms.txt`.
+### [Vina Skomina](https://vina.skomina.si)
 
-### Moja osebna stran (Skomina Hub)
-- **Spletna stran:** [https://skomina.si](https://skomina.si)
-- **Izvorna koda:** [https://github.com/Voixy25/skomina-hub](https://github.com/Voixy25/skomina-hub)
-- **Opis:** Osebna stran z interaktivno 3D stekleno prizmo in simulacijo loma svetlobe v realnem času.
-- **Arhitektura:** Čisti ES moduli brez zunanjih JS knjižnic: 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2/GLSL senčilnik prizme. Vključuje samodejni preklop na Canvas 2D, ustavitev animacije izven zaslona ter slovenski in angleški vmesnik (SL / EN).
+Zasnoval sem koncept spletne strani za družinsko vinogradništvo. Obiskovalci lahko primerjajo dve degustaciji, si ogledajo zemljevid vinogradov in predlagajo termin obiska. Stran je na voljo v slovenščini, angleščini in italijanščini.
 
-## Tehnična znanja
+- [Izvorna koda za Vina Skomina](https://github.com/Voixy25/VinaSkomina)
+- [Kako sem prenovil stran Vina Skomina](https://skomina.si/blog/prenova-spletne-strani-vina-skomina/)
 
-- **Spletni razvoj:** HTML5, CSS3, JavaScript, TypeScript, Python, izdelava in prenova spletnih strani, trgovin in spletnih aplikacij.
-- **Zaledni sistemi in infrastruktura:** Java, SQL, PL/SQL, Linux, Docker, Cloudflare.
-- **Računalniška grafika in oblikovanje:** WebGL2, GLSL senčilniki, Canvas 2D, SVG, UI/UX oblikovanje.
-- **SEO, GEO in delo z AI:** Tehnični SEO, strukturirani podatki Schema.org, Core Web Vitals, GEO za AI iskalnike (`llms.txt`, semantični HTML).
+### [Moja osebna stran](https://skomina.si)
+
+Na skomina.si sem zbral povezave do svojih projektov in bloga. Naslovnico s stekleno prizmo sem pripravil v slovenščini in angleščini.
+
+- [Izvorna koda za Skomina Hub](https://github.com/Voixy25/skomina-hub)
+
+## Znanja
+
+- Spletne strani in trgovine izdelujem s HTML, CSS, JavaScriptom in TypeScriptom.
+- Z AI lahko razvrstim prejeta povpraševanja po temi in pripravim osnutke odgovorov, ki jih pred pošiljanjem pregledate vi.
+- Za aplikacije in podatkovne baze uporabljam Python, Javo, SQL in PL/SQL. Poznam tudi Linux, Docker in Cloudflare.
+- Oblikujem uporabniške vmesnike. Pri grafiki uporabljam SVG, WebGL2, GLSL in Canvas 2D.
+- Uredim tehnični SEO in strukturirane podatke Schema.org ter preverim hitrost nalaganja strani.
 
 ## Povezave in članki
 
-- [Osebni portfolio Domna Skomine](https://portfolio.skomina.si/): Predstavitev projektov, znanj, pogostih vprašanj in kontakta.
-- [Osebna stran skomina.si](https://skomina.si/): Domača stran z interaktivno optiko in povezavami.
-- [Blog na skomina.si](https://skomina.si/blog/): Zapisi o spletnem razvoju, grafiki in tehnični optimizaciji.
-- [Študija prenove spletne strani Vina Skomina](https://skomina.si/blog/prenova-spletne-strani-vina-skomina/): Arhitektura, oblikovanje in optimizacija projekta Vina Skomina.
-- [Vodič: Izdelava spletnih strani Nova Gorica](https://skomina.si/blog/izdelava-spletnih-strani-nova-gorica/): Potek priprave spletne strani in pristop k razvoju na Goriškem.
-- [Digitalni marketing, SEO in GEO za Google in AI](https://skomina.si/blog/digitalni-marketing-seo-geo-google-ai/): Priprava vsebin in metapodatkov za klasične in AI iskalnike.
-- [GitHub profil (@Voixy25)](https://github.com/Voixy25): Odprtokodni projekti in repozitoriji.
+- [Portfolio](https://portfolio.skomina.si/)
+- [Blog na skomina.si](https://skomina.si/blog/)
+- [Vodnik po izdelavi spletne strani](https://skomina.si/blog/izdelava-spletnih-strani-nova-gorica/)
+- [Digitalni marketing, SEO in GEO](https://skomina.si/blog/digitalni-marketing-seo-geo-google-ai/)
+- [Moji projekti na GitHubu](https://github.com/Voixy25)

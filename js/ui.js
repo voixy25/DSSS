@@ -23,17 +23,17 @@
       github: 'https://github.com/Voixy25/VinaSkomina',
       image: 'media/vina.jpg?v=20261216a',
       imageWebp: 'media/vina.webp?v=20261216a',
-      imageAlt: 'Predogled konceptne spletne strani Vina Skomina z zemljevidom vinogradov in degustacijami',
-      summary: 'Konceptna spletna stran za družinsko tradicijo pridelave vina z zemljevidom vinogradov in povpraševanjem za degustacijo v treh jezikih.',
+      imageAlt: 'Vina Skomina z zemljevidom vinogradov in ponudbo degustacij',
+      summary: 'Zasnoval sem koncept spletne strani za družinsko vinogradništvo. Gostje lahko v treh jezikih primerjajo dve degustaciji in predlagajo termin obiska.',
       tech: ['HTML5 / CSS3', 'Vanilla JS', 'Leaflet', 'Blog + llms.txt', 'SL / EN / IT', 'Schema.org'],
-      challenge: 'Družinska vinska tradicija je potrebovala pregledno konceptno stran v treh jezikih z zemljevidom vinogradov in preprostim obrazcem za povpraševanje, brez zapletenih rezervacijskih sistemov ali težkih predlog.',
-      solution: 'Stran je oblikovana kot vinska etiketa: celoten prvi zaslon je uokvirjen z opisom obeh obiskov, trajanjem in velikostjo skupine. Zgrajena je brez ogrodij z ločenimi SL, EN in IT stranmi (hreflang), lokalnimi pisavami, zemljevidom Leaflet na klik in koledarjem povpraševanj z e-poštnim nadomestilom.',
-      result: 'Hitra statična stran z WebP slikami, strukturiranimi podatki Schema.org (Winery, FAQPage), blogom in datoteko llms.txt. Obiskovalci pošljejo povpraševanje za degustacijo neposredno brez zalednega strežnika.',
+      challenge: 'Kako gostu že pred obiskom pokazati, koliko časa traja degustacija in kako velika je lahko skupina?',
+      solution: 'Po vzoru vinske etikete sem v skupen okvir postavil oba opisa. Gost lahko takoj primerja ponudbo, na zemljevidu pa si ogleda vinograde.',
+      result: 'Ko gost izbere datum, lahko povpraševanje pošlje prek obrazca ali po e-pošti. Stran je na voljo v slovenščini, angleščini in italijanščini.',
       deliverables: [
-        'Oblika vinske etikete in ločene SL / EN / IT strani s hreflang',
-        'Strukturirani podatki (Winery, FAQPage), blog in llms.txt',
-        'Koledar in obrazec za povpraševanja za degustacije z e-poštnim nadomestilom',
-        'Lokalne pisave in zemljevid Leaflet, ki se naloži ob kliku'
+        'Oblikovanje strani in koledar za izbiro termina',
+        'Povezave med jezikovnimi različicami (hreflang)',
+        'Zemljevid Leaflet, ki se naloži šele ob kliku',
+        'Lokalne pisave, slike WebP in podatki Schema.org'
       ]
     },
     'skomina-hub': {
@@ -46,17 +46,17 @@
       github: 'https://github.com/Voixy25/skomina-hub',
       image: 'media/hub.jpg?v=20261214d',
       imageWebp: 'media/hub.webp?v=20261214d',
-      imageAlt: 'Predogled osebne spletne strani skomina.si z interaktivno 3D stekleno prizmo in lomom svetlobe',
-      summary: 'Na svoji domači strani sem s stekleno prizmo ponazoril lom svetlobe. Obiskovalci s premikom kazalca spreminjajo pot svetlobnih žarkov.',
+      imageAlt: 'Naslovnica skomina.si s stekleno prizmo',
+      summary: 'Na skomina.si sem zbral povezave do svojih projektov in bloga. Na naslovnici lahko s kazalcem usmerjate svetlobo skozi prizmo.',
       tech: ['WebGL2', 'GLSL Shaders', '2D Optics', 'SL / EN', 'ES moduli'],
-      challenge: 'Pripraviti osebno spletno stran z realističnim lomom svetlobe skozi 3D prizmo, ki teče gladko brez težkih 3D knjižnic in dela tudi v brskalnikih brez podpore za WebGL2.',
-      solution: 'Grafiko poganjata dva sklopa v čistih ES modulih, v osnovi povzeta po odprtokodni kodi vercel-labs/vgpu (MIT): 2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo in WebGL2 senčilnik steklene prizme. Če WebGL2 ni na voljo, stran samodejno preklopi na Canvas 2D, animacija se ustavi izven zaslona, vmesnik pa je v slovenščini in angleščini.',
-      result: 'Stran nima zunanjih JS odvisnosti, pot žarkov pa obiskovalci upravljajo s kazalcem ali sledilno ploščico.',
+      challenge: 'Kako na naslovnico dodati stekleno prizmo in obiskovalcem tudi na starejših napravah omogočiti dostop do povezav?',
+      solution: 'Povezave sem ločil od animacije. Za prikaz prizme sem prilagodil odprto kodo projekta vercel-labs/vgpu (MIT).',
+      result: 'Če brskalnik ne podpira WebGL2, se žarki izrišejo s Canvas 2D. Ko prizme ni več na zaslonu, se animacija ustavi.',
       deliverables: [
-        'Izris z WebGL2 / GLSL in rezervnim Canvas 2D brez zunanjih JS knjižnic',
-        '2D spektralno sledenje žarkov čez 72 valovnih dolžin s Cauchyjevo disperzijo',
-        'Samodejni preklop na Canvas 2D in ustavitev animacije izven zaslona',
-        'Slovenski in angleški vmesnik (SL / EN)'
+        'Oblikovanje naslovnice in navigacije',
+        'Slovenski in angleški vmesnik',
+        'Izračun loma svetlobe pri 72 valovnih dolžinah',
+        'Izris v JavaScriptu brez zunanjih knjižnic'
       ]
     }
   };
@@ -343,7 +343,7 @@
   function loadProjectsJson() {
     if (typeof window.fetch !== 'function') return;
 
-    fetch('data/projects.json?v=20261217b', { headers: { Accept: 'application/json' } })
+    fetch('data/projects.json?v=20261219a', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -907,15 +907,15 @@
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     function validateName(value) {
-      return value.length < 2 ? 'Prosimo, vnesite svoje ime ali naziv podjetja.' : '';
+      return value.length < 2 ? 'Vnesite ime ali naziv podjetja (vsaj 2 znaka).' : '';
     }
 
     function validateEmail(value) {
-      return EMAIL_RE.test(value) ? '' : 'Prosimo, vnesite veljaven e-poštni naslov.';
+      return EMAIL_RE.test(value) ? '' : 'Vnesite veljaven e-poštni naslov.';
     }
 
     function validateMessage(value) {
-      return value.length < 10 ? 'Prosimo, napišite kratko sporočilo (najmanj 10 znakov).' : '';
+      return value.length < 10 ? 'Napišite vsaj 10 znakov.' : '';
     }
 
     function setFieldError(input, errorEl, msg) {
@@ -947,7 +947,7 @@
     function showFallbackError(nameVal, emailVal, typeVal, msgVal) {
       if (!statusEl) return;
       statusEl.className = 'form-status is-error';
-      statusEl.textContent = 'Pošiljanje preko obrazca trenutno ni uspelo. Sporočilo lahko takoj pošljete neposredno na ';
+      statusEl.textContent = 'Sporočila ni bilo mogoče poslati. Pišite mi na ';
 
       var subject = encodeURIComponent('Sporočilo s portfolia: ' + (typeVal || 'Sodelovanje'));
       var body = encodeURIComponent(
@@ -1024,7 +1024,7 @@
       }
 
       if (Date.now() - formLoadedAt < MIN_SUBMIT_MS) {
-        showError('Prosimo, počakajte trenutek in poskusite znova.');
+        showError('Počakajte trenutek in poskusite znova.');
         return;
       }
 
@@ -1049,7 +1049,7 @@
         var tokenField = form.querySelector('[name="cf-turnstile-response"]');
         var token = turnstileWidgetId != null ? turnstileToken : (turnstileToken || (tokenField ? tokenField.value : ''));
         if (!token) {
-          showError('Prosimo, dokončajte varnostno potrditev pred pošiljanjem.');
+          showError('Pred pošiljanjem opravite varnostno preverjanje.');
           return;
         }
         payload['cf-turnstile-response'] = token;
@@ -1078,7 +1078,7 @@
           }
           form.reset();
           track('form_submit', { status: 'success', project_type: typeVal });
-          showSuccess('Hvala za sporočilo! Odgovorim vam neposredno na vaš e-naslov.');
+          showSuccess('Hvala za sporočilo. Odgovoril vam bom po e-pošti.');
         })
         .catch(function () {
           track('form_submit', { status: 'error', project_type: typeVal });
