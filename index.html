@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preload" href="js/ds-reveal.js" as="script">
   <meta http-equiv="content-language" content="sl">
   <title>Domen Skomina · Spletne strani in avtomatizacija</title>
   <meta name="description" content="Izdelujem spletne strani in trgovine. Z AI vam lahko pomagam razvrstiti povpraševanja in pripraviti osnutke odgovorov. Oglejte si moje projekte.">
@@ -196,7 +197,13 @@
 
   <header id="site-header" class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Domen Skomina · na vrh"><img src="media/monogram.svg" width="60" height="36" alt="Domen Skomina"></a>
+      <a class="brand" href="#top" aria-label="Domen Skomina · na vrh">
+        <picture>
+          <source media="not all" srcset="media/ds-reveal.svg">
+          <script src="js/ds-reveal.js"></script>
+          <img src="media/monogram.svg" width="60" height="36" alt="Domen Skomina">
+        </picture>
+      </a>
       <nav class="site-nav" aria-label="Glavna navigacija">
         <a href="#projekti">Projekti</a>
         <a href="#znanja">Znanja</a>
